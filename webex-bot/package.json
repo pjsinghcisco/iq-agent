@@ -1,0 +1,26 @@
+{
+  "name": "cx-knowledge-base-bot",
+  "version": "1.0.0",
+  "description": "Webex bot for Cisco CX Knowledge Base",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "Cisco",
+    "Webex",
+    "CX",
+    "Knowledge Base",
+    "Bot"
+  ],
+  "author": "CX Engineering",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "webex-node-bot-framework": "^3.0.0"
+  }
+}

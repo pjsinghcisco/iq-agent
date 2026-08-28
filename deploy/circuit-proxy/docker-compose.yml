@@ -1,0 +1,48 @@
+# Circuit Directory Proxy Server
+# 
+# This proxy runs on your Mac and handles Circuit Directory API requests
+# from the CX Agent running on AWS EC2. Since Circuit cookies are IP-bound,
+# the Mac (where you authenticated) must make the actual API calls.
+#
+# Architecture:
+#   [EC2 Agent] --HTTP--> [Mac:9090 proxy] --Circuit API--> [circuit.cisco.com]
+#
+# Usage:
+#   1. Copy .env.example to .env and configure
+#   2. Run: docker-compose up -d
+#   3. Configure EC2 agent with CIRCUIT_PROXY_URL=http://<mac-ip>:9090
+
+services:
+  circuit-proxy:
+    build:
+      context: ..
+      dockerfile: circuit-proxy/Dockerfile
+    container_name: circuit-proxy
+    ports:
+      - "9090:9090"
+    volumes:
+      # Mount local circuit credentials (cookie, userid, email)
+      - ~/.circuit:/root/.circuit
+      # Mount circuit-mcp library (for auth daemon and CLI)
+      - ../../circuit-mcp:/app/circuit-mcp:ro
+    environment:
+      # Security: API key required for all requests
+      - CIRCUIT_PROXY_KEY=${CIRCUIT_PROXY_KEY}
+      # Allowed IPs: EC2 instance IP(s), localhost for testing
+      - ALLOWED_IPS=${ALLOWED_IPS:-100.52.218.42,127.0.0.1}
+      # Email for Circuit authentication (used by auth daemon)
+      - CIRCUIT_EMAIL=${CIRCUIT_EMAIL:-shubtyag@cisco.com}
+      # Enable automatic cookie refresh via auth daemon
+      - AUTO_REFRESH=${AUTO_REFRESH:-false}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

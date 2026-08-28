@@ -1,0 +1,471 @@
+/*
+ * Cisco CX Knowledge Base - Custom Theme
+ * Core Colors:
+ * - White: #FFFFFF
+ * - Midnight Blue: #07182D
+ * - Cisco Blue: #02C8FF
+ * - Medium Blue: #0A60FF
+ * 
+ * 80% of visual should be White (light) or Midnight Blue (dark)
+ */
+
+/* ==================== CSS Variables ==================== */
+:root {
+  /* Cisco Colors */
+  --cisco-white: #FFFFFF;
+  --cisco-midnight-blue: #07182D;
+  --cisco-blue: #02C8FF;
+  --cisco-medium-blue: #0A60FF;
+  
+  /* Light mode - 80% White base */
+  --primary-bg: #FFFFFF;
+  --secondary-bg: #F5F7FA;
+  --sidebar-bg: #07182D;
+  --sidebar-text: #FFFFFF;
+  --sidebar-hover: rgba(2, 200, 255, 0.15);
+  --sidebar-active: rgba(2, 200, 255, 0.25);
+  --header-bg: #07182D;
+  --header-text: #FFFFFF;
+  --text-primary: #07182D;
+  --text-secondary: #4A5568;
+  --accent-primary: #02C8FF;
+  --accent-secondary: #0A60FF;
+  --border-color: #E2E8F0;
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E0;
+  --message-user-bg: #0A60FF;
+  --message-user-text: #FFFFFF;
+  --message-assistant-bg: #F5F7FA;
+  --message-assistant-text: #07182D;
+  --button-primary-bg: #02C8FF;
+  --button-primary-text: #07182D;
+  --button-primary-hover: #00B8E8;
+  --scrollbar-track: #F5F7FA;
+  --scrollbar-thumb: #CBD5E0;
+  --shadow-sm: 0 1px 2px rgba(7, 24, 45, 0.05);
+  --shadow-md: 0 4px 6px rgba(7, 24, 45, 0.1);
+  --shadow-lg: 0 10px 15px rgba(7, 24, 45, 0.15);
+}
+
+/* Dark mode - 80% Midnight Blue base */
+[data-theme="dark"], .dark {
+  --primary-bg: #07182D;
+  --secondary-bg: #0D2440;
+  --sidebar-bg: #041020;
+  --sidebar-text: #FFFFFF;
+  --sidebar-hover: rgba(2, 200, 255, 0.15);
+  --sidebar-active: rgba(2, 200, 255, 0.25);
+  --header-bg: #041020;
+  --header-text: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0AEC0;
+  --accent-primary: #02C8FF;
+  --accent-secondary: #0A60FF;
+  --border-color: #1A365D;
+  --input-bg: #0D2440;
+  --input-border: #1A365D;
+  --message-user-bg: #0A60FF;
+  --message-user-text: #FFFFFF;
+  --message-assistant-bg: #0D2440;
+  --message-assistant-text: #FFFFFF;
+  --button-primary-bg: #02C8FF;
+  --button-primary-text: #07182D;
+  --button-primary-hover: #00B8E8;
+  --scrollbar-track: #0D2440;
+  --scrollbar-thumb: #1A365D;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== Global Styles ==================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==================== Header Bar ==================== */
+header, .MuiAppBar-root, [class*="header"] {
+  background-color: var(--header-bg) !important;
+  color: var(--header-text) !important;
+  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid var(--accent-primary);
+}
+
+/* Header title */
+header h1, header [class*="title"], .MuiTypography-h6 {
+  color: var(--header-text) !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Logo area */
+header img, [class*="logo"] {
+  max-height: 32px;
+}
+
+/* New Chat button in header */
+header button, [class*="newChat"] {
+  background-color: var(--accent-primary) !important;
+  color: var(--cisco-midnight-blue) !important;
+  border: none !important;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+header button:hover, [class*="newChat"]:hover {
+  background-color: var(--button-primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==================== Sidebar ==================== */
+aside, [class*="sidebar"], [class*="drawer"], .MuiDrawer-paper {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+  width: 280px;
+  border-right: 1px solid rgba(2, 200, 255, 0.2);
+}
+
+/* Sidebar sections (Today, Yesterday, etc.) */
+[class*="sidebar"] h3,
+[class*="sidebar"] [class*="sectionTitle"],
+aside h3 {
+  color: var(--accent-primary) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 16px 16px 8px;
+  margin: 0;
+}
+
+/* Conversation items */
+[class*="sidebar"] [class*="conversation"],
+[class*="sidebar"] [class*="thread"],
+[class*="sidebar"] li,
+aside li {
+  color: var(--sidebar-text) !important;
+  padding: 12px 16px;
+  margin: 2px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[class*="sidebar"] [class*="conversation"]:hover,
+[class*="sidebar"] [class*="thread"]:hover,
+[class*="sidebar"] li:hover,
+aside li:hover {
+  background-color: var(--sidebar-hover) !important;
+}
+
+[class*="sidebar"] [class*="active"],
+[class*="sidebar"] [class*="selected"],
+aside li.active {
+  background-color: var(--sidebar-active) !important;
+  border-left: 3px solid var(--accent-primary);
+}
+
+/* Hamburger menu icon */
+[class*="menuButton"], [class*="hamburger"] {
+  color: var(--header-text) !important;
+}
+
+/* ==================== Main Content Area ==================== */
+main, [class*="main"], [class*="content"] {
+  background-color: var(--primary-bg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ==================== Message Area ==================== */
+[class*="messages"], [class*="messageContainer"], [class*="chat"] {
+  background-color: var(--primary-bg);
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* Message bubbles - User */
+[class*="user"] [class*="message"],
+[class*="messageContent"][class*="user"],
+.user-message {
+  background-color: var(--message-user-bg) !important;
+  color: var(--message-user-text) !important;
+  border-radius: 18px 18px 4px 18px;
+  padding: 12px 18px;
+  max-width: 70%;
+  margin-left: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Message bubbles - Assistant */
+[class*="assistant"] [class*="message"],
+[class*="messageContent"][class*="assistant"],
+.assistant-message {
+  background-color: var(--message-assistant-bg) !important;
+  color: var(--message-assistant-text) !important;
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 18px;
+  max-width: 70%;
+  margin-right: auto;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+/* Author name */
+[class*="author"], [class*="messageName"] {
+  color: var(--accent-primary) !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+/* Message timestamp */
+[class*="timestamp"], [class*="time"] {
+  color: var(--text-secondary) !important;
+  font-size: 0.75rem;
+}
+
+/* ==================== Input Box ==================== */
+[class*="input"], [class*="composer"], [class*="chatInput"], form {
+  background-color: var(--secondary-bg);
+  border-top: 1px solid var(--border-color);
+  padding: 16px 24px;
+}
+
+/* Text input field */
+textarea, input[type="text"], [class*="textInput"] {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border: 2px solid var(--input-border) !important;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  resize: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+textarea:focus, input[type="text"]:focus, [class*="textInput"]:focus {
+  border-color: var(--accent-primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(2, 200, 255, 0.2);
+}
+
+textarea::placeholder, input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Send button */
+button[type="submit"], [class*="sendButton"], [class*="submitButton"] {
+  background-color: var(--accent-primary) !important;
+  color: var(--cisco-midnight-blue) !important;
+  border: none !important;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+button[type="submit"]:hover, [class*="sendButton"]:hover, [class*="submitButton"]:hover {
+  background-color: var(--button-primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+button[type="submit"]:disabled, [class*="sendButton"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==================== Scrollbar Styling ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* ==================== Buttons & Actions ==================== */
+button, [class*="button"] {
+  transition: all 0.2s ease;
+}
+
+/* Primary buttons */
+[class*="primary"], .btn-primary {
+  background-color: var(--accent-primary) !important;
+  color: var(--cisco-midnight-blue) !important;
+}
+
+/* Secondary buttons */
+[class*="secondary"], .btn-secondary {
+  background-color: transparent !important;
+  color: var(--accent-primary) !important;
+  border: 2px solid var(--accent-primary) !important;
+}
+
+[class*="secondary"]:hover, .btn-secondary:hover {
+  background-color: rgba(2, 200, 255, 0.1) !important;
+}
+
+/* ==================== Links ==================== */
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+}
+
+/* ==================== Code Blocks ==================== */
+code, pre {
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+
+code {
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+pre {
+  padding: 16px;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+/* ==================== Loading States ==================== */
+[class*="loading"], [class*="spinner"] {
+  color: var(--accent-primary) !important;
+}
+
+/* ==================== Markdown Content ==================== */
+[class*="markdown"] h1,
+[class*="markdown"] h2,
+[class*="markdown"] h3 {
+  color: var(--text-primary);
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+[class*="markdown"] ul,
+[class*="markdown"] ol {
+  padding-left: 1.5em;
+}
+
+[class*="markdown"] li {
+  margin: 0.25em 0;
+}
+
+[class*="markdown"] strong {
+  color: var(--accent-primary);
+}
+
+/* ==================== Theme Toggle ==================== */
+[class*="themeToggle"], [class*="darkMode"] {
+  color: var(--header-text) !important;
+  cursor: pointer;
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: 768px) {
+  aside, [class*="sidebar"], [class*="drawer"] {
+    width: 100% !important;
+    position: fixed;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  aside.open, [class*="sidebar"].open, [class*="drawer"].open {
+    transform: translateX(0);
+  }
+  
+  [class*="messages"], [class*="messageContainer"] {
+    padding: 16px;
+  }
+  
+  [class*="user"] [class*="message"],
+  [class*="assistant"] [class*="message"] {
+    max-width: 85%;
+  }
+}
+
+/* ==================== Animations ==================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[class*="message"] {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ==================== Welcome Screen ==================== */
+[class*="welcome"], [class*="empty"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+[class*="welcome"] h1,
+[class*="welcome"] h2 {
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+[class*="welcome"] p {
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* ==================== Cisco Logo Animation ==================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+[class*="logo"]:hover {
+  animation: pulse 1s ease infinite;
+}

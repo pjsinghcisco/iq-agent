@@ -1,0 +1,81 @@
+[project]
+enable_telemetry = false
+user_env = []
+session_timeout = 3600
+cache = false
+allow_origins = ["*"]
+follow_symlink = false
+
+# Enable data persistence for chat history
+[project.database]
+# Use local SQLite for storing conversations
+type = "sqlite"
+
+[features]
+unsafe_allow_html = true
+latex = false
+auto_tag_thread = true
+edit_message = false
+prompt_playground = false
+
+# Enable thread history in sidebar
+[features.sidebar]
+show_threads = true
+
+[features.spontaneous_file_upload]
+enabled = false
+accept = ["*/*"]
+max_files = 20
+max_size_mb = 500
+
+[features.speech_to_text]
+enabled = false
+
+[features.message_rating]
+enabled = false
+
+[UI]
+name = "Cisco CX Knowledge Base"
+description = "Your intelligent assistant for Cisco CX technical knowledge"
+default_collapse_content = true
+default_expand_messages = false
+hide_cot = true
+custom_css = "/public/styles.css"
+custom_js = "/public/custom.js"
+show_readme_as_default = false
+logo_file_url = "/public/circuit-logo.jpg"
+default_theme = "dark"
+
+[UI.theme]
+default = "dark"
+layout = "default"
+font_family = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+
+# Light theme
+[UI.theme.light]
+background = "#FFFFFF"
+paper = "#F5F7FA"
+
+[UI.theme.light.primary]
+main = "#02C8FF"
+dark = "#07182D"
+light = "#0A60FF"
+
+[UI.theme.light.secondary]
+main = "#0A60FF"
+
+# Dark theme - 80% Midnight Blue
+[UI.theme.dark]
+background = "#07182D"
+paper = "#0D2440"
+
+[UI.theme.dark.primary]
+main = "#02C8FF"
+dark = "#041020"
+light = "#0A60FF"
+
+[UI.theme.dark.secondary]
+main = "#02C8FF"
+
+[meta]
+generated_by = "cx-agent"

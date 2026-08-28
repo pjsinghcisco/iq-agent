@@ -1,0 +1,369 @@
+/*
+ * Cisco CX Knowledge Base - Custom Theme
+ * Colors: White #FFFFFF, Midnight Blue #07182D, Cisco Blue #02C8FF, Medium Blue #0A60FF
+ */
+
+:root {
+  --sidebar-width: 280px;
+  --cisco-blue: #02C8FF;
+  --cisco-midnight: #07182D;
+  --cisco-medium-blue: #0A60FF;
+  --sidebar-bg: #041020;
+  --content-bg-dark: #07182D;
+  --content-bg-light: #FFFFFF;
+  --paper-dark: #0D2440;
+  --paper-light: #F5F7FA;
+  --text-dark: #FFFFFF;
+  --text-light: #07182D;
+  --border-dark: #1A365D;
+  --border-light: #E2E8F0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--content-bg-dark) !important;
+  color: var(--text-dark) !important;
+}
+
+/* ==================== HIDE UNWANTED ELEMENTS ==================== */
+button[class*="edit"],
+button[class*="Edit"],
+[class*="editButton"],
+[class*="EditButton"],
+a[href*="readme"],
+[class*="readme"],
+[class*="Readme"] {
+  display: none !important;
+}
+
+/* ==================== Main Content ==================== */
+#root, [id*="root"] {
+  background-color: var(--content-bg-dark) !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+main, [class*="main"], [class*="Main"] {
+  background-color: var(--content-bg-dark) !important;
+  color: var(--text-dark) !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* ==================== LIGHT MODE ==================== */
+[data-theme="light"] body,
+body[data-theme="light"] {
+  background-color: var(--content-bg-light) !important;
+  color: var(--text-light) !important;
+}
+
+[data-theme="light"] #root,
+[data-theme="light"] main,
+body[data-theme="light"] #root,
+body[data-theme="light"] main {
+  background-color: var(--content-bg-light) !important;
+  color: var(--text-light) !important;
+}
+
+[data-theme="light"] [class*="message"] p,
+[data-theme="light"] [class*="messageContent"],
+body[data-theme="light"] [class*="message"] p {
+  color: var(--text-light) !important;
+}
+
+/* ==================== SEAMLESS INPUT - NO TEXTBOX ==================== */
+[class*="composer"],
+[class*="Composer"],
+[class*="inputArea"],
+[class*="InputArea"],
+[class*="chatInput"],
+form[class*="input"] {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 24px 24px !important;
+}
+
+[class*="inputContainer"],
+[class*="InputContainer"],
+[class*="composer"] > div {
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Seamless textarea - blends with background completely */
+textarea,
+[class*="textArea"],
+[class*="TextArea"],
+[class*="chatInput"] textarea,
+[class*="MuiInputBase-input"],
+[class*="MuiOutlinedInput-input"] {
+  background-color: transparent !important;
+  color: var(--text-dark) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0 !important;
+  padding: 16px 60px 16px 0 !important;
+  font-size: 16px !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  max-height: 150px !important;
+  resize: none !important;
+  transition: border-color 0.2s ease !important;
+  line-height: 1.5 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+textarea:focus,
+[class*="MuiInputBase-input"]:focus,
+[class*="MuiOutlinedInput-input"]:focus {
+  border-bottom-color: var(--cisco-blue) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+textarea::placeholder,
+[class*="MuiInputBase-input"]::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Remove MUI outlined input borders */
+[class*="MuiOutlinedInput-notchedOutline"],
+[class*="MuiOutlinedInput-root"] fieldset,
+fieldset {
+  border: none !important;
+  display: none !important;
+}
+
+[class*="MuiOutlinedInput-root"],
+[class*="MuiInputBase-root"] {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Send button - subtle and integrated */
+button[type="submit"],
+[class*="sendButton"],
+[class*="SendButton"] {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 12px !important;
+  background-color: var(--cisco-blue) !important;
+  color: var(--cisco-midnight) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 8px rgba(2, 200, 255, 0.3) !important;
+}
+
+button[type="submit"]:hover,
+[class*="sendButton"]:hover {
+  background-color: #00B8E8 !important;
+  transform: scale(1.05) !important;
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Light mode input */
+[data-theme="light"] textarea,
+body[data-theme="light"] textarea,
+[data-theme="light"] [class*="MuiInputBase-input"],
+body[data-theme="light"] [class*="MuiInputBase-input"] {
+  color: var(--text-light) !important;
+  border-bottom-color: rgba(7, 24, 45, 0.2) !important;
+}
+
+[data-theme="light"] textarea::placeholder,
+body[data-theme="light"] textarea::placeholder {
+  color: rgba(7, 24, 45, 0.5) !important;
+}
+
+/* ==================== Messages Container ==================== */
+[class*="messagesContainer"],
+[class*="MessagesContainer"],
+[class*="messageList"] {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+  width: 100% !important;
+}
+
+[class*="messagesContainer"] > div,
+[class*="messageList"] > div {
+  max-width: 800px !important;
+  margin: 0 auto !important;
+}
+
+/* Messages */
+[class*="message"] p,
+[class*="messageContent"],
+[class*="markdown"] p,
+[class*="prose"] p {
+  color: var(--text-dark) !important;
+  line-height: 1.6 !important;
+}
+
+/* ==================== Starter Buttons ==================== */
+[class*="starter"],
+[class*="Starter"],
+button[class*="chip"],
+[class*="actionButton"] {
+  background-color: transparent !important;
+  border: 1px solid var(--border-dark) !important;
+  color: var(--text-dark) !important;
+  border-radius: 12px !important;
+  padding: 12px 20px !important;
+  transition: all 0.2s ease !important;
+}
+
+[class*="starter"]:hover,
+button[class*="chip"]:hover {
+  border-color: var(--cisco-blue) !important;
+  background-color: rgba(2, 200, 255, 0.1) !important;
+}
+
+[data-theme="light"] [class*="starter"],
+[data-theme="light"] button[class*="chip"] {
+  border-color: var(--border-light) !important;
+  color: var(--text-light) !important;
+}
+
+/* ==================== Sidebar styling ==================== */
+[class*="threadList"],
+[class*="ThreadList"],
+[class*="threads"],
+[class*="Threads"],
+[class*="drawer"],
+[class*="Drawer"],
+aside,
+nav[class*="sidebar"],
+[class*="sideMenu"],
+[class*="SideMenu"] {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--text-dark) !important;
+}
+
+/* Thread items in sidebar */
+[class*="threadItem"],
+[class*="ThreadItem"] {
+  color: var(--text-dark) !important;
+}
+
+[class*="threadItem"]:hover,
+[class*="ThreadItem"]:hover {
+  background-color: rgba(2, 200, 255, 0.15) !important;
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cisco-blue);
+}
+
+/* ==================== Code ==================== */
+code, pre {
+  background-color: #041020 !important;
+  border: 1px solid var(--border-dark) !important;
+  border-radius: 8px !important;
+  color: #E6EDF3 !important;
+  font-family: "SF Mono", "Fira Code", Consolas, monospace !important;
+}
+
+code {
+  padding: 2px 6px !important;
+  font-size: 0.9em !important;
+}
+
+pre {
+  padding: 16px !important;
+  overflow-x: auto !important;
+}
+
+pre code {
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* ==================== Links & Strong ==================== */
+a {
+  color: var(--cisco-blue) !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}
+
+strong, b {
+  color: var(--cisco-blue) !important;
+}
+
+/* ==================== Header cleanup ==================== */
+header, [class*="header"], [class*="Header"] {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep theme toggle visible */
+[class*="themeToggle"],
+[class*="ThemeToggle"],
+button[aria-label*="theme"],
+button[aria-label*="Theme"],
+[class*="darkMode"],
+[class*="lightMode"] {
+  display: flex !important;
+  visibility: visible !important;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  textarea {
+    padding: 12px 50px 12px 0 !important;
+  }
+}
+
+::selection {
+  background-color: rgba(2, 200, 255, 0.3);
+  color: var(--text-dark);
+}

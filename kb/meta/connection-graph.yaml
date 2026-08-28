@@ -1,0 +1,2145 @@
+generated_at: 2026-04-07T00:00:00
+entity_count: 116
+chain_count: 116
+tbd_count: 15
+
+# ──────────────────────────────────────────────────────────────────────────────
+# CONNECTION GRAPH — CX Knowledge Base Enrichment Pipeline (weave-v0.8)
+# ──────────────────────────────────────────────────────────────────────────────
+# Legend
+#   primary_file      : the file where this entity is most prominently described
+#   also_appears_in   : other files with substantive entity mentions
+#   full_chain        : ordered hops tracing the entity's cross-file relationships
+#   connection_block_text : verbatim text writer sub-agents insert into primary_file
+# ──────────────────────────────────────────────────────────────────────────────
+
+connection_graph:
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 1 — Test and Validation
+  # Rosilina Varughese → CXTM/AVF → Patrick Pless/Radha Shastri/Mac Carr
+  #   → SVS (PS-T) + CAIT (PS-S) → Wes Moss (Americas) → Cisco IQ
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Rosilina Varughese
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+    full_chain:
+      - hop: "reports to Richard Froom (Sr Director, PS Infrastructure)"
+        target_entity: Richard Froom
+        target_file: cx-engineering
+      - hop: "builds and maintains CXTM and AVF engineering"
+        target_entity: CXTM, AVF
+        target_file: cx-engineering
+      - hop: "AVF enables SVS (PS-Transactional) and CAIT (PS-Subscription)"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "CXPM product counterparts for T&V are Patrick Pless (T&V lead under Milton Hilliard; Mac Carr and Radha Shastri report to Patrick)"
+        target_entity: Patrick Pless, Radha Shastri, Mac Carr, Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "SVS+CAIT delivered in Americas by Wes Moss (VP CX Centers)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+      - hop: "AVF runs on Cisco IQ platform (GA Q4 FY26)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: CXTM and AVF (engineering ownership) → SVS (Cisco PS Transactional) and
+      CAIT (Cisco PS Subscription) → Wes Moss (Americas delivery, CX Centers) → Cisco IQ
+      (AVF runtime, GA Q4 FY26). Product counterparts: Patrick Pless (CXPM T&V lead under Milton Hilliard; Mac Carr and Radha Shastri report to Patrick). Engineering manager: Richard Froom.
+
+  - entity: CXTM
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "built and maintained by Rosilina Varughese under Richard Froom"
+        target_entity: Rosilina Varughese, Richard Froom
+        target_file: cx-engineering
+      - hop: "transitioning to AVF (next-gen Cisco IQ app)"
+        target_entity: AVF
+        target_file: cx-engineering
+      - hop: "currently enables CAIT and SVS delivery (T&V service line)"
+        target_entity: CAIT, SVS
+        target_file: service-portfolio
+      - hop: "CXPM direction owned by Patrick Pless, Radha Shastri, Mac Carr"
+        target_entity: Patrick Pless, Radha Shastri, Mac Carr
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Built by: Rosilina Varughese under Richard Froom (CX Engineering). Product direction
+      owned by: Patrick Pless, Radha Shastri, Mac Carr (CXPM T&V team). Enables: CAIT
+      (Cisco PS Subscription) and SVS (Cisco PS Transactional). Transitioning to: AVF on
+      Cisco IQ (GA Q4 FY26). Transacted via: Cisco PS Subscription (CAIT) and Cisco PS
+      Transactional (SVS). Delivered by: Wes Moss org (CX Centers / Americas).
+
+  - entity: AVF
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - cx-org-structure
+      - glossary
+    full_chain:
+      - hop: "built by Rosilina Varughese / Richard Froom org (CX Engineering)"
+        target_entity: Rosilina Varughese, Richard Froom
+        target_file: cx-engineering
+      - hop: "product direction: Patrick Pless, Radha Shastri, Mac Carr (CXPM)"
+        target_entity: Patrick Pless, Radha Shastri, Mac Carr
+        target_file: cx-pm-and-product-strategy
+      - hop: "enables SVS (transactional) and CAIT (subscription) and C&R"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "vehicle: SVS via Cisco PS Transactional; CAIT via Cisco PS Subscription"
+        target_entity: Cisco Professional Services Transactional, Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "delivered via Wes Moss (CX Centers Americas)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+      - hop: "runs on Cisco IQ platform (Data Fabric + common services; GA Q4 FY26)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Rosilina Varughese under Richard Froom (CX Engineering). Product direction
+      owned by: Patrick Pless, Mac Carr, Radha Shastri (T&V team; Mac Carr and Radha Shastri report to Patrick Pless, who reports to Milton Hilliard).
+      Enables: SVS and CAIT (and C&R). Transacted via: Cisco PS Transactional (SVS) and
+      Cisco PS Subscription (CAIT). Delivered by: Wes Moss org (CX Centers / Americas).
+      Runs on: Cisco IQ (Data Fabric integration, Polarity UI target; GA Q4 FY26).
+      Predecessor: CXTM (transitioning to AVF).
+
+  - entity: Spirent
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cx-pm-and-product-strategy
+    full_chain:
+      - hop: "external traffic generator used in T&V service delivery alongside AVF"
+        target_entity: AVF, CXTM
+        target_file: cx-engineering
+      - hop: "enables SVS and CAIT T&V delivery (traffic generation component)"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "CXPM direction: Patrick Pless (T&V lead under Milton Hilliard)"
+        target_entity: Patrick Pless
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      External traffic-generation tool (vendor-provided, not Cisco-built). Used in T&V delivery
+      alongside AVF. Enables: SVS (Cisco PS Transactional) and CAIT (Cisco PS Subscription)
+      delivery. Engineering context: Rosilina Varughese team (CX Engineering). CXPM direction:
+      Patrick Pless (T&V lead under Milton Hilliard). Vendor tool in the T&V stack; not a
+      Cisco-built product.
+
+  - entity: SVS
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-engineering
+      - cx-pm-and-product-strategy
+      - cx-org-structure
+      - cisco-iq-platform
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "commercial vehicle: Cisco PS Transactional (formerly AS-T / PS-T)"
+        target_entity: Cisco Professional Services Transactional
+        target_file: service-portfolio
+      - hop: "CXPM owners: Patrick Pless (T&V lead), Mac Carr, Radha Shastri (report to Patrick); all under Milton Hilliard"
+        target_entity: Radha Shastri, Mac Carr, Patrick Pless, Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "CXE tools: AVF (replacing CXTM), Spirent for traffic generation"
+        target_entity: AVF, CXTM, Spirent
+        target_file: cx-engineering
+      - hop: "delivered by Wes Moss (CX Centers Americas) + theater PS teams"
+        target_entity: Wes Moss, Eric Knipp
+        target_file: cx-org-structure
+      - hop: "AVF runtime on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Commercial vehicle: Cisco PS Transactional (formerly AS-T / PS-T; renamed Dec 14 2025).
+      CXPM owner: Patrick Pless (T&V lead under Milton Hilliard); Mac Carr and Radha Shastri report to Patrick. CXE tools: AVF (on Cisco IQ), Spirent. Delivery org: Wes Moss (CX Centers
+      Americas) and theater PS teams (Eric Knipp). Cisco IQ surface: AVF app.
+
+  - entity: CAIT
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-engineering
+      - cx-pm-and-product-strategy
+      - cx-org-structure
+      - cisco-iq-platform
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "commercial vehicle: Cisco PS Subscription (formerly LCS)"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM owners: Patrick Pless (T&V lead), Mac Carr, Radha Shastri (report to Patrick); all under Milton Hilliard"
+        target_entity: Radha Shastri, Mac Carr, Patrick Pless, Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "CXE tool: AVF (replacing CXTM; Rosilina Varughese engineering)"
+        target_entity: AVF, CXTM, Rosilina Varughese
+        target_file: cx-engineering
+      - hop: "delivered by Wes Moss (CX Centers Americas)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+      - hop: "AVF runtime on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Commercial vehicle: Cisco PS Subscription (formerly LCS; renamed Dec 14 2025). CXPM
+      owner: Patrick Pless (T&V lead under Milton Hilliard); Mac Carr and Radha Shastri report to Patrick. CXE tools: AVF (on Cisco IQ; replacing CXTM), engineering by Rosilina
+      Varughese under Richard Froom. Delivery org: Wes Moss (CX Centers Americas) and
+      theater PS teams. Cisco IQ surface: AVF app.
+
+  - entity: Patrick Pless
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cx-engineering
+      - service-portfolio
+      - cisco-iq-platform
+    full_chain:
+      - hop: "CX PM Leader (T&V team) under Milton Hilliard; peer to Greg Leider"
+        target_entity: Milton Hilliard, Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "product manages SVS, CAIT, and C&R (T&V offers)"
+        target_entity: SVS, CAIT, "Compliance and Remediation (C&R)"
+        target_file: service-portfolio
+      - hop: "CXE engineering counterpart: Rosilina Varughese (AVF/CXTM)"
+        target_entity: Rosilina Varughese
+        target_file: cx-engineering
+      - hop: "delivery context: Wes Moss (Americas CX Centers)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+    connection_block_text: |
+      Connects to: SVS, CAIT, and C&R (T&V offers) → Cisco PS Transactional and Cisco PS Subscription
+      → Wes Moss (Americas delivery). Engineering counterpart: Rosilina Varughese (AVF/CXTM
+      under Richard Froom). Reports to: Milton Hilliard (Director CXPM). Peer to: Greg Leider (SaC).
+
+  - entity: Radha Shastri
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cx-engineering
+      - service-portfolio
+    full_chain:
+      - hop: "CX PM under Patrick Pless (T&V team)"
+        target_entity: Patrick Pless
+        target_file: cx-pm-and-product-strategy
+      - hop: "product manages SVS and CAIT requirements"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "CXE engineering counterpart: Rosilina Varughese (AVF/CXTM)"
+        target_entity: Rosilina Varughese
+        target_file: cx-engineering
+      - hop: "delivery context: Wes Moss (Americas CX Centers)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+    connection_block_text: |
+      Connects to: SVS and CAIT (T&V offers) → Cisco PS Transactional / Cisco PS Subscription
+      → Wes Moss (Americas delivery). Engineering counterpart: Rosilina Varughese (AVF/CXTM).
+      Reports to: Patrick Pless (T&V Leader).
+
+  - entity: Mac Carr
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cx-engineering
+      - service-portfolio
+    full_chain:
+      - hop: "Solutions Architect under Patrick Pless (T&V team)"
+        target_entity: Patrick Pless
+        target_file: cx-pm-and-product-strategy
+      - hop: "product manages SVS and CAIT requirements"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "CXE engineering counterpart: Rosilina Varughese (AVF/CXTM)"
+        target_entity: Rosilina Varughese
+        target_file: cx-engineering
+      - hop: "delivery context: Wes Moss (Americas CX Centers)"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+    connection_block_text: |
+      Connects to: SVS and CAIT (T&V offers) → Cisco PS Transactional / Cisco PS Subscription
+      → Wes Moss (Americas delivery). Engineering counterpart: Rosilina Varughese (AVF/CXTM).
+      Reports to: Patrick Pless (T&V Leader).
+
+  - entity: Wes Moss
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-engineering
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+    full_chain:
+      - hop: "VP CX Centers Americas under Buffy Ransom"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "delivers SVS (PS-T) and CAIT (PS-S) in Americas region"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "uses CXE tools: AVF (on Cisco IQ) replacing CXTM"
+        target_entity: AVF, CXTM
+        target_file: cx-engineering
+      - hop: "CXPM product counterparts: Patrick Pless, Radha Shastri, Mac Carr"
+        target_entity: Patrick Pless, Radha Shastri, Mac Carr
+        target_file: cx-pm-and-product-strategy
+      - hop: "Cisco IQ is the AVF runtime surface"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: SVS (Cisco PS Transactional) and CAIT (Cisco PS Subscription) → Cisco IQ
+      (AVF runtime). CXPM counterparts: Patrick Pless, Radha Shastri, Mac Carr (T&V PMs under
+      Greg Leider). Delivery counterpart: Eric McDonald (Sr Director CXC Americas PS Delivery).
+      Reports to: Buffy Ransom (SVP CX Centers).
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 2 — Service as Code
+  # Thomas Dominic / Chandini Goli → CAF / NaC API / SaC AI Assistant
+  #   → Greg Leider (CXPM) → SaC offer (PS-S) → theater PS teams → Cisco IQ
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Thomas Dominic
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "Leader Development under Richard Froom (PS Infrastructure)"
+        target_entity: Richard Froom
+        target_file: cx-engineering
+      - hop: "builds CAF, NaC API, SaC AI Assistant (SaC toolchain)"
+        target_entity: CAF, NaC API, SaC AI Assistant
+        target_file: cx-engineering
+      - hop: "SaC offer product direction owned by Greg Leider (CXPM)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "SaC transacts via Cisco PS Subscription"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "delivered by theater PS teams (Eric Knipp / Adele / Jacqueline)"
+        target_entity: Eric Knipp, Adele Trombetta, Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "SaC AI Assistant deployed on Cisco IQ (on-prem)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: CAF, NaC API, SaC AI Assistant (SaC toolchain) → SaC offer (Cisco PS
+      Subscription) → theater PS teams (Eric Knipp / Adele Trombetta / Jacqueline Guichelaar)
+      → Cisco IQ (SaC AI Assistant on-prem deployment). Product counterpart: Greg Leider
+      (CXPM SaC lead under Milton Hilliard). Engineering manager: Richard Froom.
+
+  - entity: Chandini Goli
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "Leader Engineering under Richard Froom (PS Infrastructure)"
+        target_entity: Richard Froom
+        target_file: cx-engineering
+      - hop: "builds SaC toolchain (CAF, NaC API, SaC AI Assistant)"
+        target_entity: CAF, NaC API, SaC AI Assistant
+        target_file: cx-engineering
+      - hop: "SaC offer product direction owned by Greg Leider (CXPM)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "SaC transacts via Cisco PS Subscription"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "delivered by theater PS teams"
+        target_entity: Eric Knipp, Adele Trombetta, Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "SaC AI Assistant deployed on Cisco IQ (on-prem)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: CAF, NaC API, SaC AI Assistant (SaC toolchain) → SaC offer (Cisco PS
+      Subscription) → theater PS teams → Cisco IQ (SaC AI Assistant on-prem deployment).
+      Product counterpart: Greg Leider (CXPM SaC lead). Engineering manager: Richard Froom.
+
+  - entity: CAF
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "built by Thomas Dominic and Chandini Goli under Richard Froom"
+        target_entity: Thomas Dominic, Chandini Goli, Richard Froom
+        target_file: cx-engineering
+      - hop: "product direction: Greg Leider (CXPM SaC lead)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "enables SaC offer (core execution environment)"
+        target_entity: SaC
+        target_file: service-portfolio
+      - hop: "vehicle: Cisco PS Subscription (formerly LCS)"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "delivered by theater PS teams (Americas/EMEA/APJC)"
+        target_entity: Eric Knipp, Adele Trombetta, Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "integrates with Cisco IQ on-prem deployment path"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Thomas Dominic and Chandini Goli under Richard Froom (CX Engineering).
+      Product direction owned by: Greg Leider (CXPM SaC lead under Milton Hilliard).
+      Enables: SaC offer. Transacted via: Cisco PS Subscription. Delivered by: theater PS
+      teams (Americas/EMEA/APJC). Runs on: Cisco IQ on-prem (OVA deployment, air-gapped
+      support). Components: GitLab Runner, OpenTofu, NaC API, OneTouch.
+
+  - entity: NaC API
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "built by Thomas Dominic / Chandini Goli under Richard Froom"
+        target_entity: Thomas Dominic, Chandini Goli, Richard Froom
+        target_file: cx-engineering
+      - hop: "product direction: Greg Leider (CXPM SaC)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "enables SaC offer (RESTful/GraphQL desired-state interface)"
+        target_entity: SaC
+        target_file: service-portfolio
+      - hop: "vehicle: Cisco PS Subscription"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "integrates with Cisco IQ (on-prem path)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Thomas Dominic and Chandini Goli under Richard Froom (CX Engineering).
+      Product direction owned by: Greg Leider (CXPM SaC). Enables: SaC offer (RESTful/
+      GraphQL interface to desired-state Git repos). Transacted via: Cisco PS Subscription.
+      Delivered by: theater PS teams. Runs on: Cisco IQ on-prem path.
+
+  - entity: SaC AI Assistant
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "built by Thomas Dominic / Chandini Goli under Richard Froom"
+        target_entity: Thomas Dominic, Chandini Goli, Richard Froom
+        target_file: cx-engineering
+      - hop: "product direction: Greg Leider (CXPM SaC)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "AI layer on SaC workflows; MCP-based"
+        target_entity: SaC
+        target_file: service-portfolio
+      - hop: "deployed on Cisco IQ on-prem path"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Thomas Dominic and Chandini Goli under Richard Froom (CX Engineering).
+      Product direction owned by: Greg Leider (CXPM SaC). Enables: SaC offer (AI-assisted
+      interaction over SaC workflows; MCP-based; VS Code integration). Transacted via:
+      Cisco PS Subscription. Delivered by: theater PS teams. Runs on: Cisco IQ on-prem.
+
+  - entity: SaC
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-engineering
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "commercial vehicle: Cisco PS Subscription (formerly LCS)"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM owner: Greg Leider under Milton Hilliard"
+        target_entity: Greg Leider, Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "CXE tools: CAF, NaC API, SaC AI Assistant (Thomas Dominic, Chandini Goli)"
+        target_entity: CAF, NaC API, SaC AI Assistant, Thomas Dominic, Chandini Goli
+        target_file: cx-engineering
+      - hop: "delivered by theater PS teams (Americas/EMEA/APJC)"
+        target_entity: Eric Knipp, Adele Trombetta, Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "Cisco IQ surface: SaC AI Assistant on-prem"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Commercial vehicle: Cisco PS Subscription (formerly LCS; renamed Dec 14 2025). CXPM
+      owner: Greg Leider (under Milton Hilliard). CXE tools: CAF, NaC API, SaC AI Assistant
+      (built by Thomas Dominic and Chandini Goli under Richard Froom). Delivery org: theater
+      PS teams (Eric Knipp / Adele Trombetta / Jacqueline Guichelaar). Cisco IQ surface:
+      SaC AI Assistant on-prem deployment.
+
+  - entity: Greg Leider
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cx-engineering
+      - service-portfolio
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "CXPM SaC lead under Milton Hilliard; peer to Patrick Pless"
+        target_entity: Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "SaC PM lead; peer to Patrick Pless (T&V anchor)"
+        target_entity: Patrick Pless
+        target_file: cx-pm-and-product-strategy
+      - hop: "product direction for SaC and T&V offers (SVS, CAIT)"
+        target_entity: SaC, SVS, CAIT
+        target_file: service-portfolio
+      - hop: "CXE counterparts: Thomas Dominic, Chandini Goli (SaC); Rosilina Varughese (T&V)"
+        target_entity: Thomas Dominic, Chandini Goli, Rosilina Varughese
+        target_file: cx-engineering
+    connection_block_text: |
+      Connects to: SaC offer (CAF/NaC API/SaC AI Assistant toolchain) → Cisco PS Subscription
+      → theater PS teams. Also anchors T&V thread: SVS (PS Transactional) + CAIT (PS Subscription)
+      → AVF/CXTM → Wes Moss delivery. CXE counterparts: Thomas Dominic and Chandini Goli
+      (SaC tooling); Rosilina Varughese (T&V/AVF). Reports to: Milton Hilliard (CXPM).
+
+  - entity: Gong
+    type: tool
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-org-structure
+    full_chain:
+      - hop: "used by Renewal Managers and Account Teams for call intelligence"
+        target_entity: CX Americas, CX EMEA, CX APJC
+        target_file: cx-org-structure
+      - hop: "integrated with Salesforce SFDC for activity capture"
+        target_entity: Compass
+        target_file: service-portfolio
+    connection_block_text: |
+      Connects to: Renewal Managers and Account Teams use Gong to record and analyze customer calls for buying signals, objection patterns, and deal risk. Integrated with Salesforce (SFDC) for activity capture and pipeline intelligence.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 3 — TAC AI
+  # Chris Dexter → TAC AI Assistant / Quicker / TDI / Automation Finder
+  #   → Vikram Rao (CXPM) → CX Centers / Buffy Ransom
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Chris Dexter
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+      - service-portfolio
+      - cx-org-structure
+    full_chain:
+      - hop: "VP Engineering, Applications and Data Foundation under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+      - hop: "owns TAC AI Assistant, Quicker/TAC Manager Hub, TDI, Automation Finder"
+        target_entity: Cisco AI Assistant for Support, TDI, Automation Finder
+        target_file: cx-engineering
+      - hop: "Koree Mires reports to Chris Dexter (TAC AI workflow)"
+        target_entity: Koree Mires
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (VP CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "TAC AI tools delivered through CX Centers (Buffy Ransom) / TAC"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "all apps surface on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: TAC AI Assistant, Quicker/TAC Manager Hub, TDI, Automation Finder (support
+      tooling) → Cisco IQ (application runtime) → CX Centers / TAC (Buffy Ransom). Product
+      counterpart: Vikram Rao (VP CXPM Platform and Tools). Direct reports (10): Arun
+      Arunachalam, Frederic Detienne, Jo Preston, Kara Adams Owen, Koree Mires, Ram Jayaram,
+      Shaun Roberts, Tracy Lewis, Ullie Versavel, Shubha Pant. Reports to: Bhaskar Jayakrishnan
+      (SVP CX Engineering).
+
+  - entity: Koree Mires
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+    full_chain:
+      - hop: "VP Engineering under Chris Dexter (workflow/IP, GenAI contributors)"
+        target_entity: Chris Dexter
+        target_file: cx-engineering
+      - hop: "leads TAC AI workflow and Cisco IQ app development"
+        target_entity: Cisco AI Assistant for Support
+        target_file: cx-engineering
+      - hop: "product counterpart: Vikram Rao (CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "delivery context: Buffy Ransom (CX Centers / TAC)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+    connection_block_text: |
+      Connects to: TAC AI workflow, Cisco IQ app development → Cisco IQ platform → CX
+      Centers / TAC (Buffy Ransom). Product counterpart: Vikram Rao (CXPM Platform and
+      Tools). Direct reports (10): Didier Colens, Felipe de Mello, Gene Janes, Jeff Lunde,
+      Kevin McCabe, Lisa Henderson, Mohammed Hamzeh, Robert Drake, Ron Zwanziger, Scott Teel.
+      Reports to: Chris Dexter (VP Engineering, Applications and Data Foundation).
+
+  - entity: CIRCUIT
+    type: tool
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-pm-and-product-strategy
+    full_chain:
+      - hop: "used by Cisco sellers for Professional Services discovery"
+        target_entity: Cisco Professional Services Attached, Cisco Professional Services Transactional, Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "generates tailored discovery questions to support PS sales conversations"
+        target_entity: Cisco Professional Services Subscription
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Connects to: Cisco sellers use CIRCUIT to generate tailored discovery questions for PS Attached, PS Transactional, and PS Subscription sales. Five-step flow: offer selection, customer context, draft questions, refinement, finalize and next steps. Referenced: Professional Services Seller and Partner Guide (February 2026).
+
+  - entity: Cisco AI Assistant for Support
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - cisco-iq-platform
+      - service-portfolio
+    full_chain:
+      - hop: "built by Chris Dexter / Koree Mires org (CX Engineering)"
+        target_entity: Chris Dexter, Koree Mires
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "delivered through CX Centers / TAC (Buffy Ransom)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "runs on Cisco IQ; surfaces in support tiers (Standard+)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Chris Dexter / Koree Mires org (CX Engineering). Product direction owned by:
+      Vikram Rao (CXPM Platform and Tools). Enables: TAC support workflows and case resolution.
+      Delivered by: CX Centers / TAC (Buffy Ransom). Runs on: Cisco IQ (Cisco Support Standard
+      and Signature tiers).
+
+  - entity: TDI
+    type: platform
+    primary_file: cx-engineering
+    also_appears_in:
+      - glossary
+      - service-portfolio
+    full_chain:
+      - hop: "TAC Data Insights owned by Chris Dexter org"
+        target_entity: Chris Dexter
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "contains Automation Finder (30% case automation target FY26)"
+        target_entity: Automation Finder
+        target_file: cx-engineering
+      - hop: "contains AEM (Adaptive Event Management, Q4 FY26 MVP)"
+        target_entity: AEM
+        target_file: cisco-iq-platform
+      - hop: "delivered through CX Centers / TAC (Buffy Ransom)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+    connection_block_text: |
+      Built by: Chris Dexter org (CX Engineering). Product direction owned by: Vikram Rao
+      (CXPM Platform and Tools). Contains: Automation Finder (30% case automation target FY26)
+      and AEM (Q4 FY26 event-driven fault resolution MVP). Delivered by: CX Centers / TAC
+      (Buffy Ransom). Runs on: Cisco IQ.
+
+  - entity: Vikram Rao
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+      - cx-org-structure
+    full_chain:
+      - hop: "VP PM Platform and Tools under Bhaskar Jayakrishnan (interim CXPM)"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "owns TAC AI / support tooling product direction"
+        target_entity: Cisco AI Assistant for Support, TDI, Automation Finder
+        target_file: cx-engineering
+      - hop: "also owns Renewals/CS AI product direction (Shubha Pant CXE counterpart)"
+        target_entity: Shubha Pant
+        target_file: cx-engineering
+      - hop: "delivery context: Buffy Ransom (CX Centers) + Lavanya Gopalakrishnan (CS) + Emma Carpenter (RRA)"
+        target_entity: Buffy Ransom, Lavanya Gopalakrishnan, Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "all tools surface on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: TAC AI (Chris Dexter / Koree Mires engineering) and Renewals/CS AI (Shubha
+      Pant engineering) → Cisco IQ platform. Delivery counterparts: Buffy Ransom (CX Centers /
+      TAC), Lavanya Gopalakrishnan (Customer Success), Emma Carpenter (RRA). Reports to:
+      Bhaskar Jayakrishnan (interim CXPM leader / SVP CX Engineering).
+
+  - entity: Buffy Ransom
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - cisco-company-overview
+    full_chain:
+      - hop: "SVP CX Centers under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "leads CXC: Global TAC, shared PS delivery, support services"
+        target_entity: Neal Alsup, Phil Wolfenden, Wes Moss, Anna Barker, Pallavi Arora
+        target_file: cx-org-structure
+      - hop: "delivers support tiers (Basic/Standard/Signature) and shared PS (SVS/CAIT)"
+        target_entity: SVS, CAIT
+        target_file: service-portfolio
+      - hop: "consumes CXE tools: TAC AI Assistant, AVF, TDI, Automation Finder"
+        target_entity: Cisco AI Assistant for Support, AVF, TDI
+        target_file: cx-engineering
+      - hop: "CXPM partner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "Cisco IQ surfaces: support apps, entitlement, TAC AI"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Delivers: Cisco Support tiers (Basic/Standard/Signature) and shared PS offers (SVS, CAIT).
+      Consumes: TAC AI Assistant, AVF, TDI, Automation Finder (CX Engineering tools). Leader:
+      Buffy Ransom (SVP). CXPM partner: Vikram Rao (Platform and Tools). Cisco IQ surface:
+      support entitlement apps, TAC AI tooling, Signature delivery constructs. Reports to:
+      Liz Centoni.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 4 — Cisco IQ Platform
+  # Ran Ilany → Cisco IQ foundation / Data Fabric / IAM / RBAC
+  #   → Hanan Bercu (CXPM) → Support tiers Basic / Standard / Signature
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Ran Ilany
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+      - cx-org-structure
+      - glossary
+    full_chain:
+      - hop: "VP Engineering, Platform Infrastructure and Services under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+      - hop: "owns platform infra, SRE, UX engineering, shared services, AI framework, Israel eng"
+        target_entity: Data Fabric, AI Framework, IAM
+        target_file: cisco-iq-platform
+      - hop: "product counterpart: Hanan Bercu (Director PM, Cisco IQ Platform)"
+        target_entity: Hanan Bercu
+        target_file: cx-pm-and-product-strategy
+      - hop: "platform enables all support tiers: Basic, Standard, Signature"
+        target_entity: Cisco Support Basic, Cisco Support Standard, Cisco Support Signature
+        target_file: service-portfolio
+      - hop: "Cisco IQ GA Q4 FY26"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: Cisco IQ platform foundation, Data Fabric, IAM/RBAC, AI Framework, SRE
+      → Cisco Support tiers (Basic/Standard/Signature post Apr 27 2026). Product counterpart:
+      Hanan Bercu (Director PM, Cisco IQ Platform and Outshift/Lightspin under Bhaskar Jayakrishnan).
+      Delivery counterpart: Buffy Ransom (CX Centers). Reports to: Bhaskar Jayakrishnan
+      (SVP CX Engineering).
+
+  - entity: Hanan Bercu
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+    full_chain:
+      - hop: "Director PM, Cisco IQ Platform / Outshift-Lightspin under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "defines product requirements for Cisco IQ platform capabilities"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "CXE counterpart: Ran Ilany (platform infrastructure)"
+        target_entity: Ran Ilany
+        target_file: cx-engineering
+      - hop: "platform enables support tier entitlement: Basic / Standard / Signature"
+        target_entity: Cisco Support Basic, Cisco Support Standard, Cisco Support Signature
+        target_file: service-portfolio
+    connection_block_text: |
+      Connects to: Cisco IQ platform product requirements → Ran Ilany (CXE platform engineering)
+      → Cisco Support tiers (Basic/Standard/Signature). Product scope includes Outshift and
+      Lightspin security capabilities. Reports to: Bhaskar Jayakrishnan (SVP, CX Engineering).
+
+  - entity: Data Fabric
+    type: platform
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - cx-engineering
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "engineering owner: Ran Ilany (VP Platform Infrastructure)"
+        target_entity: Ran Ilany
+        target_file: cx-engineering
+      - hop: "product direction: Hanan Bercu (CXPM Cisco IQ Platform)"
+        target_entity: Hanan Bercu
+        target_file: cx-pm-and-product-strategy
+      - hop: "underpins AVF, SaC tooling, support apps, assessments"
+        target_entity: AVF, SaC, Cisco AI Assistant for Support
+        target_file: cx-engineering
+      - hop: "key component: UDM (canonical schema), BAQS (query layer), ETL templates"
+        target_entity: UDM, BAQS
+        target_file: cisco-iq-platform
+      - hop: "on-prem delivery: PostgreSQL+AGE replacing ArangoDB; Airflow KubernetesExecutor"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Ran Ilany org (CX Engineering Platform Infrastructure). Product direction
+      owned by: Hanan Bercu (CXPM Cisco IQ Platform). Enables: AVF, SaC tooling, support
+      apps, and all Cisco IQ applications. Components: UDM, BAQS, ETL templates/instances.
+      On-prem: PostgreSQL+AGE, Airflow KubernetesExecutor. Runs on: Cisco IQ (SaaS + on-prem).
+
+  - entity: Cisco IQ
+    type: platform
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - cx-engineering
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cx-org-structure
+      - cisco-company-overview
+      - glossary
+    full_chain:
+      - hop: "engineering owner: Bhaskar Jayakrishnan / Chris Dexter / Ran Ilany / Shubha Pant"
+        target_entity: Bhaskar Jayakrishnan, Chris Dexter, Ran Ilany, Shubha Pant
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (Platform and Tools) / Hanan Bercu (IQ Platform)"
+        target_entity: Vikram Rao, Hanan Bercu
+        target_file: cx-pm-and-product-strategy
+      - hop: "runtime for AVF, SaC AI Assistant, TAC AI, support apps"
+        target_entity: AVF, SaC AI Assistant, Cisco AI Assistant for Support
+        target_file: cx-engineering
+      - hop: "entitlement surface for support tiers Basic/Standard/Signature (post Apr 27 2026)"
+        target_entity: Cisco Support Basic, Cisco Support Standard, Cisco Support Signature
+        target_file: service-portfolio
+      - hop: "IQ SaaS and IQ Link (add-on to SaaS) GA beginning of Q4 FY26"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "IQ Virtual Appliance (air-gapped) GA Q1 FY27; IQ Virtual Appliance (tethered) GA Q2 FY27 (~42% FY26 CXE resourcing)"
+        target_entity: IQ Virtual Appliance
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Engineering owners: Bhaskar Jayakrishnan (executive), Chris Dexter (applications/data),
+      Ran Ilany (platform infra), Shubha Pant (AI/ML). Product direction: Vikram Rao and Hanan
+      Bercu (CXPM). Runtime for: AVF (T&V), SaC AI Assistant (SaC), TAC AI / Cisco AI Assistant
+      (Support), CX Assistant for Renewals and Adoption. Entitlement surface for: Cisco Support
+      Basic, Standard, and Signature tiers. GA: IQ SaaS and IQ Link beginning of Q4 FY26; IQ Virtual Appliance (air-gapped) Q1 FY27; IQ Virtual Appliance (tethered) Q2 FY27 (~42% FY26 CXE resourcing). Three
+      deployment modalities: IQ SaaS (cloud), IQ Virtual Appliance (air-gapped), IQ Virtual Appliance (tethered). IQ Link (formerly IQ Cloud Assist) is an add-on to IQ SaaS providing on-premises connectivity via the IQ Connector.
+
+  - entity: IQ Virtual Appliance
+    type: product
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - cx-engineering
+      - glossary
+    full_chain:
+      - hop: "official product name for Cisco IQ on-premises OVA form factor; covers tethered and air-gapped sub-modes"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "tethered mode uses IQ Link (formerly cloud assist) for cloud connectivity; air-gapped is fully isolated"
+        target_entity: IQ Link
+        target_file: cisco-iq-platform
+      - hop: "IQ Virtual Appliance (air-gapped) GA Q1 FY27; IQ Virtual Appliance (tethered) GA Q2 FY27"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Official product name for Cisco IQ on-premises deployments (OVA form factor). Covers two
+      sub-modes: tethered (uses IQ Link for cloud connectivity and updates) and air-gapped (fully
+      isolated, no external connectivity). CX Connector is built directly into the appliance by
+      default for both sub-modes. GA: IQ Virtual Appliance (air-gapped) Q1 FY27; IQ Virtual Appliance
+      (tethered) Q2 FY27. Parent platform: Cisco IQ.
+      [See cisco-iq-platform.md -> Deployment modes] [See cx-engineering.md -> On-prem release]
+
+  - entity: IQ Link
+    type: feature
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - cx-engineering
+      - glossary
+    full_chain:
+      - hop: "formerly referred to informally as 'cloud assist' throughout KB content"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "provides cloud connectivity and update delivery for IQ Virtual Appliance in tethered mode"
+        target_entity: IQ Virtual Appliance
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Official feature name: IQ Link (formerly cloud assist). Provides cloud connectivity for
+      IQ Virtual Appliance (on-prem tethered) deployments, enabling automated software updates
+      and cloud-driven feature delivery without manual intervention. Not present in air-gapped
+      (fully isolated) deployments. All KB references to "cloud assist" updated to
+      "IQ Link (formerly cloud assist)".
+      [See cisco-iq-platform.md -> Deployment modes] [See cx-engineering.md -> Connector]
+
+  - entity: Cisco Support Basic
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "formerly Cisco Support Standard (renamed Apr 27 2026)"
+        target_entity: Cisco Support Standard (legacy)
+        target_file: glossary
+      - hop: "entry-tier support; TAC access, entitlement via Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "delivered by CX Centers / TAC (Buffy Ransom)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "CXPM product owner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Support Basic (formerly Cisco Support Standard; renamed Apr 27 2026).
+      Entry support tier; TAC access, entitlement managed via Cisco IQ. CXPM owner: Vikram Rao.
+      Delivery org: CX Centers / TAC (Buffy Ransom).
+
+  - entity: Cisco Support Standard
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "formerly Cisco Support Enhanced (renamed Apr 27 2026)"
+        target_entity: Cisco Support Enhanced (legacy)
+        target_file: glossary
+      - hop: "mid-tier support; Conversational Intelligence, AI assistant features"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "delivered by CX Centers / TAC (Buffy Ransom)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "CXPM product owner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Support Standard (formerly Cisco Support Enhanced; renamed Apr 27
+      2026). Mid-tier support; includes Conversational Intelligence and AI assistant features
+      on Cisco IQ. CXPM owner: Vikram Rao. Delivery org: CX Centers / TAC (Buffy Ransom).
+
+  - entity: Cisco Support Signature
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cisco-iq-platform
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "unchanged name through both rename waves (Dec 2025 and Apr 2026)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "premium tier; AEM MVP Q4 FY26; AVF upsell driver; PS pull-through"
+        target_entity: AEM, AVF
+        target_file: cisco-iq-platform
+      - hop: "delivered by CX Centers / TAC (Buffy Ransom); HTOM delivery construct"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "CXPM product owner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Support Signature (unchanged through both rename waves). Premium
+      support tier; AEM MVP (Q4 FY26), HTOM delivery construct, AVF upsell driver, PS
+      pull-through. CXPM owner: Vikram Rao. Delivery org: CX Centers (Buffy Ransom). Cisco
+      IQ surface: entitlement, AEM, AI assistant full feature set.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 5 — Renewals / CS AI
+  # Shubha Pant → AI model/agent frameworks / A2A / MCP
+  #   → Vikram Rao (CXPM) → Lavanya Gopalakrishnan (CS) + Emma Carpenter (RRA)
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Shubha Pant
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+      - cx-org-structure
+    full_chain:
+      - hop: "VP Data and AI/ML under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+      - hop: "owns AI incubation, data science, model engineering, domain AI, A2A/MCP frameworks"
+        target_entity: AI Framework
+        target_file: cisco-iq-platform
+      - hop: "product counterpart: Vikram Rao (VP CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "delivery counterparts: Lavanya Gopalakrishnan (CS) + Emma Carpenter (RRA)"
+        target_entity: Lavanya Gopalakrishnan, Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "AI frameworks embedded in Cisco IQ AI Framework layer"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: AI model/agent frameworks, A2A, MCP (AI incubation) → Cisco IQ AI Framework
+      → CX Assistant for Renewals and Adoption (Lavanya Gopalakrishnan / CS) + RRA AI tools
+      (Emma Carpenter). Product counterpart: Vikram Rao (VP CXPM Platform and Tools).
+      Reports to: Bhaskar Jayakrishnan (SVP CX Engineering).
+
+  - entity: Lavanya Gopalakrishnan
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-company-overview
+    full_chain:
+      - hop: "SVP Customer Success under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "leads CS function: adoption, value realization, AI-enabled success motions"
+        target_entity: Customer Success
+        target_file: cx-org-structure
+      - hop: "consumes AI tools from Shubha Pant org (CX Assistant Renewals/Adoption)"
+        target_entity: Shubha Pant, CX Assistant for Renewals and Adoption
+        target_file: cx-engineering
+      - hop: "CXPM partner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "CS surface on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Delivers: Customer Success (adoption, value realization, AI-enabled success motions).
+      Consumes: CX Assistant for Renewals and Adoption (Ram Jayaram / Ullie Versavel engineering, Chris Dexter org).
+      CXPM partner: Vikram Rao (Platform and Tools). Cisco IQ surface: CS AI tooling, renewal
+      risk insights. Reports to: Liz Centoni.
+
+  - entity: Emma Carpenter
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-company-overview
+    full_chain:
+      - hop: "SVP Recurring Revenue Acceleration under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "owns RRA: renewals, attrition reduction, $14B+ recurring revenue"
+        target_entity: Recurring Revenue Acceleration
+        target_file: cx-org-structure
+      - hop: "consumes Renewals AI tools from Shubha Pant org"
+        target_entity: Shubha Pant
+        target_file: cx-engineering
+      - hop: "CXPM partner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "sub-leaders: Jason Pernell, Jennifer Craine, John Struempf"
+        target_entity: Jason Pernell, Jennifer Craine, John Struempf
+        target_file: cx-org-structure
+    connection_block_text: |
+      Delivers: Recurring Revenue Acceleration (renewals, attrition reduction). Consumes:
+      AI model/agent frameworks from Shubha Pant org (CX Engineering). CXPM partner: Vikram
+      Rao (Platform and Tools). Cisco IQ surface: renewal risk, CS AI assistant. Sub-leaders:
+      Jason Pernell (renewals software), Jennifer Craine (partner success), John Struempf
+      (geo renewals). Reports to: Liz Centoni.
+
+  - entity: Jason Pernell
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP Renewals software acceleration under Emma Carpenter (SVP RRA)"
+        target_entity: Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "leads networking renewals CoE, collaboration renewal specialists, BD teams"
+        target_entity: Recurring Revenue Acceleration
+        target_file: cx-org-structure
+      - hop: "connects to Cisco PS Subscription renewal motion"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM partner: Vikram Rao (via Emma Carpenter chain)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP Renewals (software acceleration) under Emma Carpenter (SVP RRA). Scope: networking
+      renewals CoE, collaboration renewal specialists, strategy and planning, BD. Connects to:
+      Cisco PS Subscription renewal motion. CXPM partner: Vikram Rao (via Emma Carpenter).
+      Named sub-leaders: Eric Calhoun (Networking Renewals CoE), Katie Bard (Collaboration
+      Renewal Specialists). Reports to: Emma Carpenter (SVP RRA).
+
+  - entity: Jennifer Craine
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP Partner Success under Emma Carpenter (SVP RRA)"
+        target_entity: Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "leads partner renewals and partner success motions globally"
+        target_entity: Recurring Revenue Acceleration
+        target_file: cx-org-structure
+      - hop: "connects to Cisco PS Subscription / Transactional partner renewal vehicle"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM partner: Vikram Rao (via Emma Carpenter chain)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP Partner Success under Emma Carpenter (SVP RRA). Scope: partner enablement, global
+      partner renewals, business development, Splunk technical partner strategy. Connects to:
+      partner renewal vehicles (PS Subscription/Transactional). CXPM partner: Vikram Rao
+      (via Emma Carpenter). Named sub-leaders: Hernani Crespi (Sr Director Partner Success).
+      Reports to: Emma Carpenter (SVP RRA).
+
+  - entity: John Struempf
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP Recurring Revenue Acceleration (geo renewals) under Emma Carpenter"
+        target_entity: Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "leads geo renewals engine: Americas, EMEA, APJC, SP, specialists"
+        target_entity: Recurring Revenue Acceleration
+        target_file: cx-org-structure
+      - hop: "connects to Cisco PS Subscription renewal vehicle across geographies"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM partner: Vikram Rao (via Emma Carpenter chain)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP Recurring Revenue Acceleration (geo renewals) under Emma Carpenter (SVP RRA). Scope:
+      central execution backbone for geo renewals across Americas, EMEA, APJC, SP, specialists.
+      Connects to: Cisco PS Subscription renewal vehicle. CXPM partner: Vikram Rao (via Emma
+      Carpenter). Named sub-leaders: Pankaj Lulla (APJC VP Renewals), Sven Fechner (EMEA VP
+      Renewals), Jeff Carlson (Americas strategy). Reports to: Emma Carpenter (SVP RRA).
+
+  - entity: CX Assistant for Renewals and Adoption
+    type: tool
+    primary_file: cx-engineering
+    also_appears_in:
+      - service-portfolio
+      - cx-pm-and-product-strategy
+    full_chain:
+      - hop: "built by Ram Jayaram / Ullie Versavel under Chris Dexter (Applications and Data Foundation)"
+        target_entity: Ram Jayaram, Ullie Versavel, Chris Dexter
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "serves Lavanya Gopalakrishnan (CS) and Emma Carpenter (RRA)"
+        target_entity: Lavanya Gopalakrishnan, Emma Carpenter
+        target_file: cx-org-structure
+      - hop: "runs on Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Ram Jayaram and Ullie Versavel under Chris Dexter (VP Engineering, Applications
+      and Data Foundation, CX Engineering). Product direction owned by: Vikram Rao (CXPM Platform
+      and Tools). Enables: seller productivity, renewals insights, adoption signals. Delivered to:
+      Lavanya Gopalakrishnan (Customer Success) and Emma Carpenter (RRA). Runs on: Cisco IQ.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 6 — CXPM-CXE Model
+  # Bhaskar Jayakrishnan → all CXPM leaders → CXE counterparts → offer/tool threads
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Bhaskar Jayakrishnan
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cx-pm-and-product-strategy
+      - cx-org-structure
+      - cisco-iq-platform
+      - cisco-company-overview
+      - glossary
+    full_chain:
+      - hop: "SVP CX Engineering + interim CXPM leader under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "CXE direct reports: Chris Dexter, Ran Ilany, Shubha Pant, Richard Froom, Manish Jain, Sastry Kuchimanchi, Smita Nambiar, David White, Carlos Pereira (adjacent)"
+        target_entity: Chris Dexter, Ran Ilany, Shubha Pant, Richard Froom
+        target_file: cx-engineering
+      - hop: "interim CXPM direct reports: Surbhi Kaul, Vikram Rao, Evan Parthenis, Dan McQuade, Hanan Bercu, Mike Wey, Olivia Shone, Jay Volk, Kim Espina"
+        target_entity: Surbhi Kaul, Vikram Rao, Evan Parthenis, Dan McQuade, Hanan Bercu, Mike Wey
+        target_file: cx-pm-and-product-strategy
+      - hop: "executive owner of Cisco IQ platform (~42% FY26 CXE resourcing)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "all CXE offers flow through Cisco PS vehicles (Subscription/Transactional/Attached)"
+        target_entity: Cisco Professional Services Subscription, Cisco Professional Services Transactional
+        target_file: service-portfolio
+    connection_block_text: |
+      Connects to: all CXPM leaders (Surbhi Kaul, Vikram Rao, Evan Parthenis, Dan McQuade,
+      Hanan Bercu, Mike Wey) and all CXE leaders (Chris Dexter, Ran Ilany, Shubha Pant,
+      Richard Froom). Executive owner of Cisco IQ (GA Q4 FY26, ~42% FY26 CXE resourcing).
+      Delivery counterparts: Buffy Ransom (CX Centers), Eric Knipp (Americas), Adele Trombetta
+      (EMEA), Jacqueline Guichelaar (APJC). Dual role: SVP CX Engineering + interim CXPM leader.
+      Reports to: Liz Centoni (EVP/CCXO).
+
+  - entity: Surbhi Kaul
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-engineering
+      - cx-org-structure
+    full_chain:
+      - hop: "VP Offer and Services PM under Bhaskar Jayakrishnan (interim CXPM)"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "owns offer and services PM across SaC, T&V, architecture-heavy offers"
+        target_entity: SaC, SVS, CAIT
+        target_file: service-portfolio
+      - hop: "manages Milton Hilliard (CXPM) who anchors SaC and T&V threads"
+        target_entity: Milton Hilliard
+        target_file: cx-pm-and-product-strategy
+      - hop: "CXE counterpart: Richard Froom (SaC tooling, AVF)"
+        target_entity: Richard Froom
+        target_file: cx-engineering
+    connection_block_text: |
+      Connects to: SaC (Greg Leider), SVS and CAIT (T&V PMs) → Cisco PS Subscription and
+      Cisco PS Transactional → theater PS teams and CX Centers. CXE counterpart: Richard Froom
+      (SaC tooling and AVF). Manages: Milton Hilliard (Director CXPM, SaC+T&V anchor). Reports
+      to: Bhaskar Jayakrishnan (interim CXPM leader / SVP CXE).
+
+  - entity: Milton Hilliard
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cisco-iq-platform
+    full_chain:
+      - hop: "Director CXPM under Surbhi Kaul (Offer and Services PM)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+      - hop: "SaC CXPM lead chain anchor (manages Greg Leider)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "T&V anchor (Patrick Pless manages Mac Carr and Radha Shastri)"
+        target_entity: Radha Shastri, Mac Carr, Patrick Pless
+        target_file: cx-pm-and-product-strategy
+      - hop: "Q4 FY26 post-GA narrative lead for Cisco IQ"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: SaC offer (via Greg Leider) → CAF/NaC API/SaC AI Assistant → Cisco PS
+      Subscription. Also anchors T&V thread (via Patrick Pless → Mac Carr, Radha Shastri) → SVS (PS Transactional) + CAIT (PS Subscription). Q4 FY26 post-GA
+      narrative lead for Cisco IQ. Reports to: Surbhi Kaul (VP CXPM Offer and Services PM).
+
+  - entity: Evan Parthenis
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+    full_chain:
+      - hop: "Sr Director PM Digital X / CRM under Bhaskar Jayakrishnan (interim CXPM)"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "owns Digital X product direction and CRM PM"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "CXE counterpart: [TBD — Digital X engineering not named in inventories]"
+        target_entity: "[TBD]"
+        target_file: cx-engineering
+    connection_block_text: |
+      Connects to: Digital X product direction → Cisco IQ platform. CXE counterpart: [TBD].
+      Reports to: Bhaskar Jayakrishnan (interim CXPM leader / SVP CXE).
+
+  - entity: Dan McQuade
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "Sr Director Partner Offers and Pricing Strategy under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "owns partner offer definitions and pricing strategy"
+        target_entity: Partner Advanced Support, Partner Support Service
+        target_file: service-portfolio
+      - hop: "connects to EA and ALC buying programs"
+        target_entity: Enterprise Agreement
+        target_file: service-portfolio
+    connection_block_text: |
+      Connects to: Partner offer definitions (PAS, PSS, CPS) → Enterprise Agreement (EA) and
+      A La Carte (ALC) buying programs. CXE counterpart: [TBD]. Reports to: Bhaskar Jayakrishnan
+      (interim CXPM leader / SVP CXE).
+
+  - entity: Mike Wey
+    type: person
+    primary_file: cx-pm-and-product-strategy
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "Director CXPM Portfolio Management under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-pm-and-product-strategy
+      - hop: "owns offer portfolio management and lifecycle governance"
+        target_entity: SaC, SVS, CAIT, AFM
+        target_file: service-portfolio
+    connection_block_text: |
+      Connects to: CXPM portfolio governance across all active offers (SaC, SVS, CAIT, AFM,
+      Cisco Support tiers) → lifecycle and roadmap management. Reports to: Bhaskar Jayakrishnan
+      (interim CXPM leader / SVP CXE).
+
+  - entity: Richard Froom
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "Sr Director Engineering, PS Infrastructure under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+      - hop: "direct reports: Thomas Dominic (SaC), Chandini Goli (SaC), Rosilina Varughese (T&V/AVF)"
+        target_entity: Thomas Dominic, Chandini Goli, Rosilina Varughese
+        target_file: cx-engineering
+      - hop: "engineering spans AVF, CXTM, CAF, NaC API, SaC AI Assistant"
+        target_entity: AVF, CXTM, CAF, NaC API, SaC AI Assistant
+        target_file: cx-engineering
+      - hop: "CXPM counterparts: Greg Leider (SaC PM), Patrick Pless (T&V PM)"
+        target_entity: Greg Leider
+        target_file: cx-pm-and-product-strategy
+      - hop: "offers enabled: SVS, CAIT, SaC"
+        target_entity: SVS, CAIT, SaC
+        target_file: service-portfolio
+      - hop: "on-prem lead for Cisco IQ (CAF OVA, SaC AI Assistant on-prem)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Connects to: AVF/CXTM (T&V tooling) + CAF/NaC API/SaC AI Assistant (SaC tooling) →
+      SVS (PS Transactional), CAIT (PS Subscription), SaC (PS Subscription) → theater PS teams
+      and CX Centers. CXPM counterpart: Greg Leider (SaC under Milton Hilliard) and Patrick Pless (T&V under Milton Hilliard). On-prem
+      lead for Cisco IQ (CAF OVA deployment, SaC AI Assistant). Reports to: Bhaskar Jayakrishnan.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 7 — CX Delivery Geo / Segment
+  # Every named delivery leader → geo or segment → offers → CXE tools → CXPM
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Eric Knipp
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "SVP CX Americas under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "Americas theater: GES, USPS, SP, LATAM, Canada segments"
+        target_entity: CX Americas
+        target_file: cx-org-structure
+      - hop: "sub-leaders: Tal Schierau (Canada+Accel), James Israel (SP), Jesse Reed (USPS), Brad Myers (Splunk)"
+        target_entity: Tal Schierau, James Israel, Jesse Reed
+        target_file: cx-org-structure
+      - hop: "delivers PS offers: SaC, SVS (via theater), C&R, AFM"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "consumes CXE tools: CAF, AVF, AFM"
+        target_entity: CAF, AVF, AFM
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Surbhi Kaul (Offer and Services PM)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: PS offers (SaC, SVS, C&R, AFM) across Americas geo (GES / USPS / SP / LATAM /
+      Canada). Consumes: CAF (SaC), AVF (SVS/CAIT), AFM tools (CX Engineering). CXPM partner:
+      Surbhi Kaul (VP Offer and Services PM). Sub-leaders: Tal Schierau (Canada+Acceleration),
+      James Israel (SP), Jesse Reed (USPS), Brad Myers (Splunk PS). Reports to: Liz Centoni.
+
+  - entity: Adele Trombetta
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "SVP/GM CX EMEA under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "EMEA theater: sub-region leaders including James Reid (Accel), Michael Kaemper (CTO), Pablo Steiner (SP), Sayed Hashish (MEA)"
+        target_entity: James Reid, Michael Kaemper, Pablo Gabriel Steiner, Sayed Hashish
+        target_file: cx-org-structure
+      - hop: "delivers AI-driven customer transformation PS offers in EMEA"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "consumes CXE tools: CAF, AVF"
+        target_entity: CAF, AVF
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Surbhi Kaul"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: AI-driven PS transformation offers (SaC, SVS, C&R) across EMEA. Consumes: CAF
+      (SaC), AVF (SVS/CAIT) from CX Engineering. CXPM partner: Surbhi Kaul. Sub-leaders: James
+      Reid (EMEA Acceleration), Michael Kaemper (CTO EMEA), Pablo Gabriel Steiner (EMEA SP),
+      Sayed Hashish (MEA). Reports to: Liz Centoni.
+
+  - entity: James Reid
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP CX EMEA Acceleration Office under Adele Trombetta"
+        target_entity: Adele Trombetta
+        target_file: cx-org-structure
+      - hop: "leads EMEA integration and transformation cockpit; Splunk PS/CS integration"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Adele Trombetta chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP CX EMEA Acceleration Office under Adele Trombetta. Scope: EMEA transformation and
+      integration cockpit; Splunk Professional Services and Customer Success integration. Delivers
+      PS offers in EMEA acceleration context. CXPM counterpart: Surbhi Kaul (via Adele Trombetta).
+      Named sub-leaders: Alex Paterson (CTO EMEA Splunk Services), Ed Sowden (EMEA Splunk CS).
+      Reports to: Adele Trombetta (SVP/GM CX EMEA).
+
+  - entity: Michael Kaemper
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+    full_chain:
+      - hop: "CTO CX EMEA under Adele Trombetta"
+        target_entity: Adele Trombetta
+        target_file: cx-org-structure
+      - hop: "regional architecture authority for EMEA theater"
+        target_entity: CX EMEA
+        target_file: cx-org-structure
+    connection_block_text: |
+      CTO CX EMEA under Adele Trombetta. Regional technical authority: principal architects,
+      delivery architects, consulting engineers across multi-country EMEA. Ensures architectural
+      coherence and technical leadership across the EMEA theater. Reports to: Adele Trombetta
+      (SVP/GM CX EMEA).
+
+  - entity: Pablo Gabriel Steiner
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP CX EMEA Service Provider under Adele Trombetta"
+        target_entity: Adele Trombetta
+        target_file: cx-org-structure
+      - hop: "leads EMEA SP motion: customer delivery, customer experience, architecture"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Adele Trombetta chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP CX EMEA Service Provider under Adele Trombetta. Delivers PS offers in EMEA SP segment.
+      CXPM counterpart: Surbhi Kaul (via Adele Trombetta). Reports to: Adele Trombetta
+      (SVP/GM CX EMEA).
+
+  - entity: Sayed Hashish
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP Customer Experience Middle East and Africa under Adele Trombetta"
+        target_entity: Adele Trombetta
+        target_file: cx-org-structure
+      - hop: "leads MEA sub-region: BD, customer experience, delivery, service leadership"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Adele Trombetta chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP Customer Experience Middle East and Africa under Adele Trombetta. Delivers PS offers
+      across MEA sub-region. CXPM counterpart: Surbhi Kaul (via Adele Trombetta). Reports to:
+      Adele Trombetta (SVP/GM CX EMEA).
+
+  - entity: Jacqueline Guichelaar
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "SVP CX APJC under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "APJC theater: Dharmesh Malhotra (SP), Flora Fang (Greater China), Hiroki Yoshida, Keisuke Mochizuki (Japan)"
+        target_entity: Dharmesh Malhotra, Flora Fang, Hiroki Yoshida, Keisuke Mochizuki
+        target_file: cx-org-structure
+      - hop: "delivers AI and infrastructure transformation PS offers in APJC"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "consumes CXE tools: CAF, AVF"
+        target_entity: CAF, AVF
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Surbhi Kaul"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: AI and infrastructure transformation PS offers (SaC, SVS, C&R) across APJC.
+      Consumes: CAF (SaC), AVF (SVS/CAIT) from CX Engineering. CXPM partner: Surbhi Kaul.
+      Sub-leaders: Dharmesh Malhotra (APJC SP), Flora Fang (Greater China), Hiroki Yoshida
+      (APJ SP Transformation), Keisuke Mochizuki (Japan). Reports to: Liz Centoni.
+
+  - entity: Dharmesh Malhotra
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP APJC Service Provider under Jacqueline Guichelaar"
+        target_entity: Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "leads APJC SP delivery motion"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP APJC Service Provider under Jacqueline Guichelaar. Delivers PS offers in APJC SP
+      segment. CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar). Reports to:
+      Jacqueline Guichelaar (SVP CX APJC).
+
+  - entity: Flora Fang
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "Greater China leader under Jacqueline Guichelaar (CX APJC)"
+        target_entity: Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "leads Greater China PS delivery motion"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Greater China theater leader under Jacqueline Guichelaar (SVP CX APJC). Delivers PS
+      offers in Greater China. CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar).
+      Reports to: Jacqueline Guichelaar (SVP CX APJC).
+
+  - entity: Hiroki Yoshida
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "APJC SP Transformation leader under Jacqueline Guichelaar"
+        target_entity: Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "leads APJ SP transformation delivery; acceleration and AI transformation"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      APJC SP Transformation leader under Jacqueline Guichelaar (SVP CX APJC). Delivers PS
+      transformation offers in APJ SP segment. CXPM counterpart: Surbhi Kaul (via Jacqueline
+      Guichelaar). Reports to: Jacqueline Guichelaar (SVP CX APJC).
+
+  - entity: Keisuke Mochizuki
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "Japan theater leader under Jacqueline Guichelaar (CX APJC)"
+        target_entity: Jacqueline Guichelaar
+        target_file: cx-org-structure
+      - hop: "leads Japan PS delivery motion"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Japan theater leader under Jacqueline Guichelaar (SVP CX APJC). Delivers PS offers in
+      Japan. CXPM counterpart: Surbhi Kaul (via Jacqueline Guichelaar). Reports to:
+      Jacqueline Guichelaar (SVP CX APJC).
+
+  - entity: Tal Schierau
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in: []
+    full_chain:
+      - hop: "VP CX Americas Canada and Acceleration Office under Eric Knipp"
+        target_entity: Eric Knipp
+        target_file: cx-org-structure
+      - hop: "Canada and SP segments; Splunk PS integration in Americas"
+        target_entity: CX Americas
+        target_file: cx-org-structure
+      - hop: "delivers PS offers in Canada/SP segment"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Eric Knipp chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Connects to: PS offers (SaC, SVS) → Cisco PS Subscription / Transactional vehicles →
+      CXE tools (CAF, AVF). Geo/segment: Canada and Acceleration Office. CXPM counterpart:
+      Surbhi Kaul (via Eric Knipp). Reports to: Eric Knipp (SVP CX Americas).
+
+  - entity: Jesse Reed
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP CX US Public Sector under Eric Knipp (SVP CX Americas)"
+        target_entity: Eric Knipp
+        target_file: cx-org-structure
+      - hop: "leads USPS PS delivery motion (Federal, SLED)"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Eric Knipp chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP CX US Public Sector under Eric Knipp (SVP CX Americas). Leads USPS PS delivery
+      motion. CXPM counterpart: Surbhi Kaul (via Eric Knipp). Reports to: Eric Knipp
+      (SVP CX Americas).
+
+  - entity: James Israel
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP Customer Experience Service Provider under Eric Knipp (Americas)"
+        target_entity: Eric Knipp
+        target_file: cx-org-structure
+      - hop: "leads Americas SP theater delivery"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+      - hop: "CXPM counterpart: Surbhi Kaul (via Eric Knipp chain)"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      VP Customer Experience Service Provider (Americas) under Eric Knipp (SVP CX Americas).
+      Delivers PS offers in the Americas SP segment. CXPM counterpart: Surbhi Kaul (via Eric
+      Knipp). Reports to: Eric Knipp (SVP CX Americas).
+
+  - entity: Brad Myers
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "SVP Splunk Global Services integrated into Americas Theater under Eric Knipp"
+        target_entity: Eric Knipp
+        target_file: cx-org-structure
+      - hop: "signals integrated Splunk PS alignment in CX Americas delivery model"
+        target_entity: SaC, SVS
+        target_file: service-portfolio
+    connection_block_text: |
+      SVP Splunk Global Services — integrated into Americas Theater under Eric Knipp. Represents
+      Splunk PS alignment in CX Americas delivery model. Reports to: Eric Knipp (SVP CX Americas).
+
+  - entity: Neal Alsup
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP CXC under Buffy Ransom (Global TAC + Splunk Support)"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "delivers Cisco Support tiers (Basic/Standard/Signature) for SaaS/cloud/security"
+        target_entity: Cisco Support Basic, Cisco Support Standard, Cisco Support Signature
+        target_file: service-portfolio
+      - hop: "consumes TAC AI tools from Chris Dexter / Koree Mires org"
+        target_entity: Cisco AI Assistant for Support, TDI
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: Cisco Support tiers for SaaS, cloud, security and Splunk support. Consumes:
+      TAC AI Assistant, TDI (CX Engineering tools). CXPM counterpart: Vikram Rao. Reports to:
+      Buffy Ransom (SVP CX Centers).
+
+  - entity: Phil Wolfenden
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+    full_chain:
+      - hop: "VP CX Global TAC under Buffy Ransom"
+        target_entity: Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "Networking TAC leadership; TAC modernization initiative"
+        target_entity: TAC
+        target_file: cx-org-structure
+      - hop: "consumes TAC AI tools from Chris Dexter / Koree Mires"
+        target_entity: Cisco AI Assistant for Support, TDI, Automation Finder
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: Networking TAC support (break-fix, escalation, TAC modernization). Consumes:
+      TAC AI Assistant, TDI, Automation Finder (CX Engineering tools). CXPM counterpart: Vikram
+      Rao. Reports to: Buffy Ransom (SVP CX Centers).
+
+  - entity: Eric McDonald
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - service-portfolio
+    full_chain:
+      - hop: "Senior Director CXC Americas PS Delivery under Wes Moss"
+        target_entity: Wes Moss
+        target_file: cx-org-structure
+      - hop: "SVS delivery through CX Centers (Americas)"
+        target_entity: SVS
+        target_file: service-portfolio
+      - hop: "consumes AVF tool (on Cisco IQ)"
+        target_entity: AVF
+        target_file: cx-engineering
+      - hop: "CXPM counterpart: Radha Shastri / Mac Carr (T&V PMs)"
+        target_entity: Radha Shastri, Mac Carr
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Delivers: SVS (Cisco PS Transactional) through CX Centers Americas. Consumes: AVF (on
+      Cisco IQ) for validation delivery. CXPM counterpart: Radha Shastri and Mac Carr (T&V PMs).
+      Reports to: Wes Moss (VP CX Centers Americas).
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ANCHOR THREAD 8 — Vehicle Lineage
+  # Every current PS vehicle → legacy names; Dec 14 2025 rebrand;
+  # Apr 27 2026 Support tier rename → every affected offer
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Cisco Professional Services Subscription
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-pm-and-product-strategy
+      - cx-engineering
+      - cisco-iq-platform
+      - cisco-company-overview
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "formerly Lifecycle Services (LCS); before that Business Critical Services (BCS)"
+        target_entity: Lifecycle Services, Business Critical Services
+        target_file: glossary
+      - hop: "renamed Dec 14 2025 from LCS to Cisco Professional Services Subscription"
+        target_entity: Lifecycle Services
+        target_file: service-portfolio
+      - hop: "carries: SaC, CAIT, AFM, Outcome Services, EaaS, Attached Services"
+        target_entity: SaC, CAIT, AFM
+        target_file: service-portfolio
+      - hop: "CXPM owner: Bhaskar Jayakrishnan (interim) → Surbhi Kaul → Greg Leider / Milton Hilliard"
+        target_entity: Bhaskar Jayakrishnan, Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Professional Services Subscription (formerly Lifecycle Services /
+      LCS; formerly Business Critical Services / BCS). Renamed: Dec 14 2025. Offers transacted:
+      SaC, CAIT, AFM, Outcome Services, Expert-as-a-Service, Attached Services. CXPM owner:
+      Surbhi Kaul (VP Offer and Services PM) → Greg Leider (SaC) and Milton Hilliard (T&V).
+
+  - entity: Cisco Professional Services Transactional
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-pm-and-product-strategy
+      - cx-engineering
+      - cisco-iq-platform
+      - cisco-company-overview
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "formerly Advanced Services Transactional (AS-T); also known as PS-T"
+        target_entity: Advanced Services Transactional, Professional Services Transactional
+        target_file: glossary
+      - hop: "renamed Dec 14 2025 from AS-T / PS-T to Cisco Professional Services Transactional"
+        target_entity: Advanced Services Transactional
+        target_file: service-portfolio
+      - hop: "carries: SVS, PDI"
+        target_entity: SVS
+        target_file: service-portfolio
+      - hop: "CXPM owner: Surbhi Kaul → Radha Shastri / Mac Carr / Patrick Pless (T&V)"
+        target_entity: Surbhi Kaul, Radha Shastri, Mac Carr
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Professional Services Transactional (formerly Advanced Services
+      Transactional / AS-T; also PS-T). Renamed: Dec 14 2025. Offers transacted: SVS, PDI.
+      CXPM owner: Surbhi Kaul (VP Offer and Services PM) → Radha Shastri, Mac Carr, Patrick
+      Pless (T&V team; Mac Carr and Radha Shastri report to Patrick Pless, who reports to Milton Hilliard).
+
+  - entity: Cisco Professional Services Attached
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-pm-and-product-strategy
+      - cisco-company-overview
+      - key-people-directory
+      - glossary
+    full_chain:
+      - hop: "formerly Solution Attached Services (SAS)"
+        target_entity: Solution Attached Services
+        target_file: glossary
+      - hop: "renamed Dec 14 2025 from SAS to Cisco Professional Services Attached"
+        target_entity: Solution Attached Services
+        target_file: service-portfolio
+      - hop: "carries: product-linked consulting and attached services"
+        target_entity: Attached Services
+        target_file: service-portfolio
+      - hop: "CXPM owner: Surbhi Kaul (VP Offer and Services PM) — detail TBD"
+        target_entity: Surbhi Kaul
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Current name: Cisco Professional Services Attached (formerly Solution Attached Services /
+      SAS). Renamed: Dec 14 2025. Offers transacted: product-linked consulting, Attached
+      Services. CXPM owner: Surbhi Kaul (VP Offer and Services PM); specific offer detail [TBD].
+
+  - entity: Lifecycle Services (LCS)
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - glossary
+      - cisco-company-overview
+    full_chain:
+      - hop: "predecessor to Cisco Professional Services Subscription"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "renamed Dec 14 2025 → Cisco Professional Services Subscription"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "preceded by Business Critical Services (BCS)"
+        target_entity: Business Critical Services
+        target_file: glossary
+    connection_block_text: |
+      Legacy name. Renamed Dec 14 2025 to: Cisco Professional Services Subscription. Preceded
+      by: Business Critical Services (BCS). Shorthand PS-S may still appear in legacy docs.
+
+  - entity: Business Critical Services (BCS)
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - glossary
+    full_chain:
+      - hop: "retired; replaced by LCS (Lifecycle Services)"
+        target_entity: Lifecycle Services
+        target_file: service-portfolio
+      - hop: "LCS subsequently renamed to Cisco Professional Services Subscription (Dec 14 2025)"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+    connection_block_text: |
+      Retired vehicle. Lineage: BCS → LCS → Cisco Professional Services Subscription. Not a
+      current vehicle; do not treat as active in any work product.
+
+  - entity: Solution Attached Services (SAS)
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - glossary
+    full_chain:
+      - hop: "predecessor to Cisco Professional Services Attached"
+        target_entity: Cisco Professional Services Attached
+        target_file: service-portfolio
+      - hop: "renamed Dec 14 2025 → Cisco Professional Services Attached"
+        target_entity: Cisco Professional Services Attached
+        target_file: service-portfolio
+    connection_block_text: |
+      Legacy name. Renamed Dec 14 2025 to: Cisco Professional Services Attached.
+
+  - entity: Advanced Services Transactional (AS-T)
+    type: vehicle
+    primary_file: service-portfolio
+    also_appears_in:
+      - glossary
+    full_chain:
+      - hop: "predecessor to Cisco Professional Services Transactional (also PS-T)"
+        target_entity: Cisco Professional Services Transactional
+        target_file: service-portfolio
+      - hop: "renamed Dec 14 2025 → Cisco Professional Services Transactional"
+        target_entity: Cisco Professional Services Transactional
+        target_file: service-portfolio
+    connection_block_text: |
+      Legacy name (also PS-T). Renamed Dec 14 2025 to: Cisco Professional Services Transactional.
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # ADDITIONAL THREADS — Org Leaders, Platform Entities, and Discovery Entities
+  # ════════════════════════════════════════════════════════════════════════════
+
+  - entity: Liz Centoni
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - service-portfolio
+      - cx-engineering
+      - cisco-iq-platform
+      - cisco-company-overview
+      - glossary
+    full_chain:
+      - hop: "EVP and Chief Customer Experience Officer; reports to Chuck Robbins"
+        target_entity: Chuck Robbins
+        target_file: cisco-company-overview
+      - hop: "peer of Jeetu Patel (President/CPO) under Chuck Robbins"
+        target_entity: Jeetu Patel
+        target_file: cisco-company-overview
+      - hop: "direct reports: Bhaskar Jayakrishnan, Eric Knipp, Adele Trombetta, Jacqueline Guichelaar, Buffy Ransom, Lavanya Gopalakrishnan, Emma Carpenter, Carlos Pereira, Kirk Lougheed, Tom Edsall"
+        target_entity: Bhaskar Jayakrishnan, Eric Knipp, Adele Trombetta, Jacqueline Guichelaar, Buffy Ransom
+        target_file: cx-org-structure
+      - hop: "CX org spans all delivery and enablement layers"
+        target_entity: CX Americas, CX EMEA, CX APJC, CX Centers, Customer Success, Recurring Revenue Acceleration
+        target_file: cx-org-structure
+    connection_block_text: |
+      Reports to: Chuck Robbins (CEO). Peer of: Jeetu Patel (President/CPO). Leads: CX org
+      spanning all delivery and enablement layers. Direct reports: Bhaskar Jayakrishnan (CXE +
+      interim CXPM), Eric Knipp (Americas), Adele Trombetta (EMEA), Jacqueline Guichelaar
+      (APJC), Buffy Ransom (CX Centers), Lavanya Gopalakrishnan (CS), Emma Carpenter (RRA),
+      Carlos Pereira (Chief Architect). All CX offers, vehicles, and tools ultimately trace to
+      Liz Centoni's org.
+
+  - entity: Chuck Robbins
+    type: person
+    primary_file: cisco-company-overview
+    also_appears_in:
+      - key-people-directory
+      - cx-org-structure
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "Cisco CEO; Liz Centoni and Jeetu Patel are peer direct reports"
+        target_entity: Liz Centoni, Jeetu Patel
+        target_file: cisco-company-overview
+      - hop: "enterprise authority across all Cisco business including CX"
+        target_entity: Customer Experience
+        target_file: cx-org-structure
+    connection_block_text: |
+      Cisco CEO. Direct reports relevant to CX: Liz Centoni (EVP/CCXO) and Jeetu Patel
+      (President/CPO). Top-level authority across all CX offers, platforms, and tools.
+
+  - entity: Jeetu Patel
+    type: person
+    primary_file: cisco-company-overview
+    also_appears_in:
+      - key-people-directory
+      - cx-org-structure
+      - cx-pm-and-product-strategy
+    full_chain:
+      - hop: "President and CPO; peer to Liz Centoni under Chuck Robbins"
+        target_entity: Chuck Robbins, Liz Centoni
+        target_file: cisco-company-overview
+      - hop: "owns Product and Business Entities org (AI platform, product engineering)"
+        target_entity: Product and Business Entities
+        target_file: cisco-company-overview
+      - hop: "product-side peer for CX AI platform investments (Cisco IQ alignment)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      President and CPO. Peer of Liz Centoni under Chuck Robbins. Owns Product and Business
+      Entities org (Anurag Dhingra, DJ Sampath, Tom Gillis, Will Eatherton, Kamal Hathi).
+      Product-side anchor for Cisco AI platform investments that complement Cisco IQ.
+
+  - entity: Carlos Pereira
+    type: person
+    primary_file: cx-org-structure
+    also_appears_in:
+      - key-people-directory
+      - cx-engineering
+      - cisco-iq-platform
+      - cisco-company-overview
+    full_chain:
+      - hop: "Cisco Fellow and Chief Architect; direct staff under Liz Centoni"
+        target_entity: Liz Centoni
+        target_file: cx-org-structure
+      - hop: "PAC approver for Cisco IQ platform concept commits"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "cross-portfolio architecture authority; adjacent to Bhaskar Jayakrishnan's CXE org"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+    connection_block_text: |
+      Cisco Fellow and Chief Architect in Liz Centoni direct staff. PAC approver for Cisco
+      IQ platform concept commits. Cross-portfolio architecture authority adjacent to CX
+      Engineering. Reports to: Liz Centoni.
+
+  - entity: AFM
+    type: offer
+    primary_file: service-portfolio
+    also_appears_in:
+      - cx-engineering
+      - cx-pm-and-product-strategy
+      - cisco-iq-platform
+      - glossary
+    full_chain:
+      - hop: "commercial vehicle: Cisco PS Subscription (formerly LCS)"
+        target_entity: Cisco Professional Services Subscription
+        target_file: service-portfolio
+      - hop: "CXPM owner: [TBD — limited documentation in source set]"
+        target_entity: "[TBD]"
+        target_file: cx-pm-and-product-strategy
+      - hop: "CXE tool: AFM (syslog-based proactive fault detection; RTB/sustenance mode)"
+        target_entity: AFM
+        target_file: cx-engineering
+      - hop: "delivered by theater PS teams [specific delivery leader TBD]"
+        target_entity: "[TBD]"
+        target_file: cx-org-structure
+    connection_block_text: |
+      Commercial vehicle: Cisco PS Subscription (formerly LCS; renamed Dec 14 2025). CXPM
+      owner: [TBD — limited documentation in available sources]. CXE tool: AFM (syslog-based
+      proactive fault detection; RTB/sustenance mode). Delivery org: [TBD — theater PS teams].
+      Note: AFM is in run-the-business/sustenance mode; limited new investment.
+
+  - entity: AEM
+    type: offer
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - service-portfolio
+      - cx-pm-and-product-strategy
+      - glossary
+    full_chain:
+      - hop: "Adaptive Event Management; Q4 FY26 MVP for event-driven fault resolution"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "inside TDI (TAC Data Insights) platform"
+        target_entity: TDI
+        target_file: cx-engineering
+      - hop: "surfaces in Cisco Support Signature tier"
+        target_entity: Cisco Support Signature
+        target_file: service-portfolio
+      - hop: "CXPM product owner: Vikram Rao (Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+    connection_block_text: |
+      Commercial vehicle: Cisco Support Signature (Q4 FY26 MVP). CXPM owner: Vikram Rao
+      (Platform and Tools). CXE tool: part of TDI (TAC Data Insights; Chris Dexter org).
+      Delivery org: CX Centers / TAC (Buffy Ransom). Cisco IQ surface: event-driven fault
+      resolution capability within Signature tier.
+
+  - entity: AI Framework
+    type: platform
+    primary_file: cisco-iq-platform
+    also_appears_in:
+      - cx-engineering
+      - service-portfolio
+      - glossary
+    full_chain:
+      - hop: "engineering owner: Shubha Pant (VP Data and AI/ML)"
+        target_entity: Shubha Pant
+        target_file: cx-engineering
+      - hop: "product direction: Vikram Rao (CXPM Platform and Tools)"
+        target_entity: Vikram Rao
+        target_file: cx-pm-and-product-strategy
+      - hop: "powers: TAC AI Assistant, CX Assistant Renewals/Adoption, SaC AI Assistant"
+        target_entity: Cisco AI Assistant for Support, CX Assistant for Renewals and Adoption, SaC AI Assistant
+        target_file: cx-engineering
+      - hop: "A2A and MCP agentic frameworks embedded here"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+    connection_block_text: |
+      Built by: Shubha Pant org (VP Data and AI/ML, CX Engineering). Product direction owned
+      by: Vikram Rao (CXPM Platform and Tools). Powers: TAC AI Assistant, CX Assistant for
+      Renewals and Adoption, SaC AI Assistant. Includes: A2A and MCP agentic frameworks, model
+      serving, RAG, evaluation/observability (LangSmith). Runs on: Cisco IQ.
+
+  - entity: Smita Nambiar
+    type: person
+    primary_file: cx-engineering
+    also_appears_in:
+      - key-people-directory
+      - cisco-iq-platform
+    full_chain:
+      - hop: "Sr Director Engineering PPM under Bhaskar Jayakrishnan"
+        target_entity: Bhaskar Jayakrishnan
+        target_file: cx-engineering
+      - hop: "GA Readiness presenter for Cisco IQ (Q4 FY26)"
+        target_entity: Cisco IQ
+        target_file: cisco-iq-platform
+      - hop: "program delivery coordination across all CXE sub-teams"
+        target_entity: CX Engineering
+        target_file: cx-engineering
+    connection_block_text: |
+      Connects to: Cisco IQ GA Readiness (Q4 FY26 presenter) → all CXE sub-team delivery
+      coordination. Product delivery PMO

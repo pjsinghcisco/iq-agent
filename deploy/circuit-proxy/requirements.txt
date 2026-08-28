@@ -1,0 +1,6 @@
+# Python dependencies for Circuit Proxy Server
+aiohttp>=3.9.0
+requests>=2.31.0
+
+# Circuit MCP library (installed from local path or git)
+# Note: circuit-mcp is mounted as a volume in docker-compose.yml

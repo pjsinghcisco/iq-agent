@@ -1,0 +1,29 @@
+[Unit]
+Description=Circuit Auth Daemon - Refresh Circuit session cookie
+After=network.target
+
+[Service]
+Type=oneshot
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/cx-agent/circuit-mcp
+Environment=HOME=/home/ec2-user
+Environment=DISPLAY=:99
+
+# Ensure the output directory exists
+ExecStartPre=/bin/mkdir -p /opt/cx-agent/.circuit
+
+# Run the auth daemon to refresh cookie
+# The daemon writes to ~/.circuit/cookie by default
+# We symlink /home/ec2-user/.circuit -> /opt/cx-agent/.circuit in setup
+ExecStart=/usr/bin/python3.11 circuit_auth_daemon.py --once --email=YOUR_EMAIL@cisco.com
+
+# Logging
+StandardOutput=append:/var/log/cx-agent/circuit-auth.log
+StandardError=append:/var/log/cx-agent/circuit-auth.log
+
+# Timeout - auth can take a while with SSO
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

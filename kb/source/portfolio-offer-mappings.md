@@ -1,0 +1,83 @@
+Offer-to-Vehicle, Delivery, and Engineering Mapping
+
+The three tables below enumerate the named service families, offers, and major portfolio constructs surfaced in the current source set. Where the source set does not fully confirm a mapping, the row is marked [TBD] or [UNKNOWN]. All naming reflects April 2026 standards.
+
+Table 1: Offer-to-Vehicle Mapping
+Offer or construct	Portfolio type	Primary vehicle	Secondary buying motion	Current interpretation	Notes
+Cisco Support Basic	Support offer tier	ALC	EA	Current lower support tier after the April 27, 2026 rename	Formerly Cisco Support Standard
+Cisco Support Standard	Support offer tier	ALC	EA	Current middle support tier after the April 27, 2026 rename	Formerly Cisco Support Enhanced
+Cisco Support Signature	Support offer tier	ALC	EA	Current premium support tier	No tier-name rename in later wave
+Cisco Support for Government variants	Support offer variant	ALC	EA	Partially explicit in roadmap	Some government transition items remain at-risk or transitional
+Cisco Partner Support Basic (formerly PSS)	Partner support tier	ALC	EA / partner programs	Current lower partner tier after the April 27, 2026 rename	Formerly Cisco Partner Branded Support Standard
+Cisco Partner Support Standard (formerly PAS)	Partner support tier	ALC	EA / partner programs	Current middle partner tier after the April 27, 2026 rename	Formerly Cisco Partner Branded Support Enhanced
+Cisco Managed Services (CMS)	Managed services family	Professional Services (user-verified 2026-04-21; NOT Support Services)	[TBD]	Current managed services motion	Source set confirms strategic importance; commercial vehicle confirmed as Professional Services
+Cisco Professional Services Subscription (formerly Lifecycle Services / LCS)	Professional services vehicle	Cisco Professional Services Subscription	EA / ALC depending on buying path	Current subscription professional services vehicle	LCS replaced BCS fully before the December 14, 2025 rebrand
+Outcome Services	Professional services service type	Cisco Professional Services Subscription	EA / ALC depending on buying path	Subscription consultative motion	Current service description framing
+Expert-as-a-Service	Professional services service type	Cisco Professional Services Subscription	EA / ALC depending on buying path	Subscription consultative motion	Role-based expert access
+Outcome Scale	Professional services service type	Cisco Professional Services Subscription	EA / ALC depending on buying path	Smaller-scale subscription consultative motion	Newer construct in current service description
+Scrum Services	Professional services add-on capability	Cisco Professional Services Subscription	EA / ALC depending on buying path	Add-on consultative capability	Not standalone hourly motion
+Attached Services	Professional services service type	Cisco Professional Services Attached	Often appears as PS-A in roadmap materials	Product-specific consulting motion	Current attached vehicle name after the December 14, 2025 rebrand
+Service as Code (SaC)	Professional services offer	Cisco Professional Services Subscription	EA / ALC depending on buying path	Canonical subscription professional services offer	Strongest offer-to-tool mapping in source set
+Continuous Automation and Integration Testing (CAIT)	Professional services offer	Cisco Professional Services Subscription	EA / ALC depending on buying path	Subscription test and validation offer	Canonical subscription test and validation example
+Automated Fault Management (AFM)	Professional services offer	Cisco Professional Services Subscription	EA / ALC depending on buying path	Subscription proactive fault-management offer	Historical wording may reference BCS or LCS
+Solution Validation Service (SVS)	Professional services offer	Cisco Professional Services Transactional	ALC and selected direct project buying motions	Canonical transactional validation offer	Historical vehicle labels AS-T and PS-T
+Compliance and Remediation (C&R)	Professional services offer or motion	Cisco Professional Services Subscription and/or Cisco Professional Services Transactional (T&V vehicle)	EA / ALC depending on buying path	Test and validation related motion	C&R CXPM owner: Patrick Pless (T&V lead, under Milton Hilliard)
+Plan, Design, Implement (PDI)	Professional services offer pattern	Cisco Professional Services Transactional for some named roadmap examples	[TBD]	Product-specific professional services motion	Not every PDI row has an explicit universal mapping
+Migration Automation	Delivery capability	Not directly transacted as standalone vehicle in source set	Supports Cisco Professional Services Subscription and Cisco Professional Services Transactional offers	Internal and customer-facing delivery enabler	Do not confuse with customer-facing vehicle
+MOP Automation	Delivery capability	Not directly transacted as standalone vehicle in source set	Supports Cisco Professional Services Subscription and Cisco Professional Services Transactional offers	Internal and customer-facing delivery enabler	Converts NaC models into delivery artifacts
+Digitized Delivery	Delivery capability	Not directly transacted as standalone vehicle in source set	Supports Cisco Professional Services Subscription and Cisco Professional Services Transactional offers	Delivery execution enabler	Documentation and workflow automation
+Delivery Intelligence	Delivery capability	Not directly transacted as standalone vehicle in source set	Supports Cisco Professional Services Subscription, EA, and broader delivery governance	Internal delivery and margin enabler	Focused on productivity and upsell
+Table 2: Offer-to-Delivery Org Mapping
+
+The table below shows the primary delivery pattern based on the verified organizational model: theaters primarily focus on professional services, while CX Centers primarily focuses on support services and selected shared professional services execution.
+
+Offer or construct	Primary delivery organization	Secondary delivery organization	Typical delivery pattern	Leadership context	Notes
+Cisco Support Basic	CX Centers	Theater coordination as needed	Global support delivery	Buffy Ransom	Lower support tier after the April 27, 2026 rename
+Cisco Support Standard	CX Centers	Theater coordination as needed	Global support delivery	Buffy Ransom	Middle support tier with digital support experience increasingly platform-backed
+Cisco Support Signature	CX Centers	Theater coordination as needed	Premium support delivery	Buffy Ransom	Premium features can create PS pull-through
+Cisco Partner Support Basic (formerly PSS)	CX Centers	Partner-facing overlay teams and theater support as needed	Global support with partner enablement	Buffy Ransom plus partner motions	Partner execution depends heavily on entitlement and onboarding controls
+Cisco Partner Support Standard (formerly PAS)	CX Centers	Partner-facing overlay teams and theater support as needed	Premium partner support delivery	[TBD]	Source set confirms offer presence, not full org map
+Cisco Managed Services (CMS)	[TBD]	[TBD]	Managed outcome delivery	[TBD]	Source set confirms strategic relevance, not precise org accountability
+Outcome Services	Theaters	CX Centers for shared or specialized capacity	Subscription professional services	Eric Knipp (Americas), Adele Trombetta (EMEA), Jacqueline Guichelaar (APJC)	Professional services default theater pattern
+Expert-as-a-Service	Theaters	CX Centers for specialized expertise	Subscription professional services	Theater leaders by geography	Specialist-led consulting pattern
+Outcome Scale	Theaters	CX Centers for shared capacity	Lighter-weight subscription professional services	Theater leaders by geography	Smaller-scale consultative motion
+Scrum Services	Theaters	CX Centers for specialized technical delivery	Add-on professional services activity	Theater leaders by geography	Often tied to broader Cisco Professional Services Subscription engagements
+Service as Code (SaC)	Theaters	CX Centers for shared enablement and specialized execution	Automation-led professional services	Theater leaders by geography	Strong engineering enablement dependency
+Continuous Automation and Integration Testing (CAIT)	Theaters and CX Centers	Both are explicitly part of canonical example	Test and validation subscription delivery	User example cites Wes Moss in United States context	Canonical shared-delivery example
+Automated Fault Management (AFM)	Theaters	CX Centers where support-like operational handling intersects	Proactive professional services motion	[TBD]	Delivery likely shaped by ongoing operational cadence
+Solution Validation Service (SVS)	Theaters and CX Centers	Both are explicitly part of canonical example	Project-based test and validation delivery	User example cites Wes Moss in United States context	Canonical Cisco Professional Services Transactional shared-delivery example
+Compliance and Remediation (C&R)	Theaters	CX Centers for shared capacity	Validation and remediation motion	C&R CXPM owner: Patrick Pless (T&V lead, under Milton Hilliard)	T&V offer owned by Patrick Pless's team — confirmed fact
+Plan, Design, Implement (PDI)	Theaters	CX Centers for specialized support where applicable	Scoped project delivery	Theater leaders by geography	Common professional services execution pattern
+Migration Automation	Theaters	CX Centers for field validation and shared capacity	Delivery capability used by professional services teams	Delivery and field leaders in source set	Internal and customer-facing enablement layer
+MOP Automation	Theaters	CX Centers and digitized delivery teams	Delivery artifact generation capability	Shared PS tooling context	Depends on field SMEs for template prioritization
+Digitized Delivery	Shared delivery enablement function	Theaters and CX Centers as consumers	Internal enablement across professional services	[TBD]	Improves documentation and workflow compression
+Delivery Intelligence	Shared delivery enablement function	Theaters and CX Centers as consumers	Internal delivery management and governance	Governance sponsors include theater and center leaders	Supports margin, resource, and upsell logic
+Table 3: Offer-to-CX Engineering Tool Mapping
+
+The table below maps named offers to the primary CX Engineering tools, applications, and platform services surfaced in the source set.
+
+Offer or construct	Primary CXE tools or apps	Core platform dependencies	Cisco IQ relationship	Engineering leadership context	Notes
+Cisco Support Basic	Cisco IQ Home, Assets, Assessments, Case Management, Ask AI	Data Fabric, IAM, Common Services, AI Framework, Connector	Native Cisco IQ support experience	Chris Dexter, Ran Ilany, Richard Froom for on-prem readiness context	Lower support tier is increasingly platform-native
+Cisco Support Standard	Cisco IQ Assets, Assessments, Notifications, Conversational Intelligence, API External Service	Data Fabric, IAM, Common Services, AI Framework, Connector	Native Cisco IQ support experience	Same as above	Middle support tier adds deeper digital support capabilities
+Cisco Support Signature	Cisco IQ Config Compliance, AI Security Posture, Performance and Capacity, Advanced Case Insights, AEM Signature	Data Fabric, IAM, Common Services, AI Framework, Connector, observability	Native Cisco IQ support experience	Same as above, with premium app and AI dependencies	Premium support value depends on platform maturity
+Cisco Partner Support Basic (formerly PSS)	Partner onboarding flows, partner privacy controls, API keys, partner service delivery experience	IAM, entitlements, API metering, data masking, Connector, Cisco IQ apps	Cisco IQ partner experience and API surface	Ran Ilany and platform PM/engineering partners	Partner support requires entitlement-aware platform behavior
+Cisco Managed Services (CMS)	CMS next-generation platform, CMS AI initiatives	[TBD]	[TBD]	[TBD]	Source set confirms modernization, not full stack detail
+Outcome Services	Digital Insights, project management workflows, reporting, document automation	Data Fabric, common services, delivery tooling	Indirect and growing	Shared CXE delivery tooling context	Toolchain varies by sub-offer
+Expert-as-a-Service	Knowledge tools, analytics, document workflows, digital insights support	Common services, Data Fabric	Indirect and growing	Shared CXE delivery tooling context	Less app-specific than validation offers
+Outcome Scale	Lighter-weight consultative toolchain, reporting, insights	Common services, Data Fabric	Indirect and growing	Shared CXE delivery tooling context	Smaller-scale service form
+Service as Code (SaC)	CAF (Common Automation Framework), NaC API, SaC AI Assistant, NaC validate, NaC test	Cisco IQ on-prem integration, Connector, Data Fabric, IAM, common automation services	Increasingly integrated into Cisco IQ, especially on-prem	Richard Froom, with explicit contribution callouts for Thomas Dominic and Chandini Goli	One of the strongest tool-linked offers in the portfolio
+Continuous Automation and Integration Testing (CAIT)	CXTM to Automated Validation Framework (AVF) path, AVF SaaS and on-prem, AI-enabled validation tooling	Cisco IQ, Connector, Data Fabric, IAM, common services	AVF becomes Cisco IQ app runtime with entitlement-based customer and delivery persona access	Richard Froom team, Rosilina Varughese context	Canonical subscription test and validation tool chain
+Solution Validation Service (SVS)	CXTM, Automated Validation Framework (AVF), lab tooling, as-code methodologies, traffic generation and impairment tooling	Cisco IQ, Connector, Data Fabric, IAM, AVF platform services	AVF is the forward-state Cisco IQ app runtime with entitlement-based customer and delivery persona access	Richard Froom team, Rosilina Varughese context	Canonical Cisco Professional Services Transactional test and validation chain
+Automated Fault Management (AFM)	AFM app, alerting and remediation logic, automated case creation flows	Fault ingestion, event correlation, Connector, OpenTelemetry adjacencies	Partial and evolving adjacency to Cisco IQ and newer fault-management directions	[TBD]	Current AFM app is in sustenance mode
+Compliance and Remediation (C&R)	CXTM and AVF toolchain	Cisco IQ, Connector, Data Fabric	AVF forward-state path	Richard Froom team context	Exact commercialization less explicit than tool linkage
+Plan, Design, Implement (PDI)	Digitized delivery, document automation, potentially validation tooling depending on use case	Common services, Data Fabric, workflow tooling	Partial and growing	Shared PS tooling context	Stack varies by architecture
+Migration Automation	Migration App, IC Creation, Service Validation, topology visualization, execution integration	Cisco IQ, Connector, Data Fabric, IAM, common automation services, AVF dependencies in adjacent flows	Runs as Cisco IQ application path	Manish Jain, Richard Froom, platform teams	Delivery capability for multiple PS offers
+MOP Automation	NaC to CLI transformation, dynamic configuration parser, validation framework, template engine, documentation integration	Common automation services, document engine, Data Fabric adjacencies	Indirect and growing integration into Cisco IQ ecosystem	Shared PS tooling context	Strong Digitized Delivery linkage
+Digitized Delivery	Requirements gathering, document automation, workflow orchestration, AI agents	Common services, workflow engine, object storage, governance tooling	Increasing Cisco IQ adjacency	Sastry Kuchimanchi and related delivery tooling teams	Supports many PS offers rather than one
+Delivery Intelligence	Project insights, resource dashboards, forecasting, contract change insights, PMO prompt automation	Data Fabric, analytics, reporting, AI agents	Indirect platform dependency	Rich Julius team context in roadmap	Internal tool layer for PS scale and margin
+
+Cross-domain connections: CX Centers (org) Delivers: Cisco Support tiers (Basic/Standard/Signature) and shared PS offers (SVS, CAIT). Consumes: TAC AI Assistant, AVF, TDI, Automation Finder. Leader: Buffy Ransom. CXPM partner: Vikram Rao. Cisco IQ surface: entitlement, TAC AI, Signature delivery constructs. [See cx-org-structure.md -> CX Centers section]
+
+Cross-domain connections: Manish Jain Connects to: Migration App, field automation (App runtime, LLM Proxy, Scheduler) via PS delivery automation. CXPM counterpart: [TBD]. Reports to: Bhaskar Jayakrishnan. [See cx-engineering.md -> Manish Jain section]
+
+Cross-domain connections: Sastry Kuchimanchi Connects to: Delivery Intelligence, Digitized Delivery (document automation, agentic delivery) via PS lifecycle offers. Splunk-integrated delivery context. CXPM counterpart: [TBD]. Reports to: Bhaskar Jayakrishnan. [See cx-engineering.md -> Sastry Kuchimanchi section]

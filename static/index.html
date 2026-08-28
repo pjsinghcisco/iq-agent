@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco CX Knowledge Base</title>
+    <style>
+        :root {
+            --bg-sidebar: #171717;
+            --bg-main: #212121;
+            --bg-input: #2f2f2f;
+            --bg-hover: #2f2f2f;
+            --bg-active: #343434;
+            --text-primary: #ececec;
+            --text-secondary: #8e8e8e;
+            --border: #444444;
+            --accent-blue: #02c8ff;
+            --user-bubble: #2f2f2f;
+            --delete-hover: #ef4444;
+            --sidebar-width: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .app { display: flex; height: 100vh; width: 100vw; }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            transition: width 0.3s ease, min-width 0.3s ease;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .sidebar.collapsed {
+            width: 0;
+            min-width: 0;
+            border: none;
+        }
+
+        .sidebar-header { padding: 12px; border-bottom: 1px solid var(--border); }
+
+        .new-chat-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .new-chat-btn:hover { background: var(--bg-hover); }
+        .new-chat-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+        .conversation-list { flex: 1; overflow-y: auto; padding: 8px; }
+        .conversation-list::-webkit-scrollbar { width: 6px; }
+        .conversation-list::-webkit-scrollbar-track { background: transparent; }
+        .conversation-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .date-group { margin-bottom: 8px; }
+        .date-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 8px 12px 4px;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            gap: 8px;
+        }
+
+        .conversation-item:hover { background: var(--bg-hover); }
+        .conversation-item.active { background: var(--bg-active); }
+
+        .conversation-item-title {
+            flex: 1;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-item-delete {
+            opacity: 0;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s, color 0.2s, background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .conversation-item:hover .conversation-item-delete { opacity: 1; }
+        .conversation-item-delete:hover { color: var(--delete-hover); background: rgba(239, 68, 68, 0.1); }
+        .conversation-item-delete svg { width: 16px; height: 16px; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-main);
+            gap: 12px;
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .sidebar-toggle:hover { background: var(--bg-hover); }
+        .sidebar-toggle svg { width: 20px; height: 20px; }
+
+        .header-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .header-title .cisco-accent { color: var(--accent-blue); }
+
+        .messages-container { flex: 1; overflow-y: auto; padding: 24px 0; }
+        .messages-container::-webkit-scrollbar { width: 8px; }
+        .messages-container::-webkit-scrollbar-track { background: transparent; }
+        .messages-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        .messages-wrapper { max-width: 768px; margin: 0 auto; padding: 0 24px; }
+
+        .message { margin-bottom: 24px; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-user { display: flex; justify-content: flex-end; }
+        .message-user .message-content {
+            background: var(--user-bubble);
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-right-radius: 4px;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        .message-agent { display: flex; justify-content: flex-start; align-items: flex-start; gap: 12px; }
+        .message-agent .message-content {
+            max-width: 100%;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            flex: 1;
+        }
+
+        .agent-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .agent-avatar img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .agent-avatar.pulsing img {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .thinking-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .thinking { display: flex; align-items: center; gap: 4px; }
+        .thinking-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: thinking 1.4s infinite ease-in-out;
+        }
+        .thinking-dot:nth-child(1) { animation-delay: 0s; }
+        .thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+        .thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes thinking {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 24px;
+        }
+
+        .empty-state-icon { width: 48px; height: 48px; margin-bottom: 16px; color: var(--accent-blue); }
+        .empty-state-title { font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+        .empty-state-subtitle { font-size: 14px; }
+
+        .input-area { padding: 16px 24px 24px; background: var(--bg-main); }
+        .input-wrapper { max-width: 768px; margin: 0 auto; }
+
+        .input-form {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            background: var(--bg-input);
+            border-radius: 24px;
+            padding: 8px 8px 8px 20px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+
+        .input-form:focus-within { border-color: var(--accent-blue); }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            line-height: 1.5;
+            resize: none;
+            max-height: 200px;
+            outline: none;
+            padding: 8px 0;
+        }
+
+        .chat-input::placeholder { color: var(--text-secondary); }
+
+        .send-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: none;
+            color: #000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .send-button:hover:not(:disabled) { transform: scale(1.05); }
+        .send-button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .send-button svg { width: 18px; height: 18px; }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 998;
+        }
+
+        .sidebar-backdrop.visible { display: block; }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100%;
+                z-index: 999;
+                width: var(--sidebar-width);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar:not(.collapsed) { transform: translateX(0); }
+            .sidebar.collapsed { transform: translateX(-100%); }
+            .messages-wrapper { padding: 0 16px; }
+            .input-area { padding: 12px 16px 20px; }
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .source-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: text-decoration 0.2s;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        .source-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 16px 0 12px 0;
+        }
+
+        .message-content em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .message-content strong {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    New chat
+                </button>
+            </div>
+            <nav class="conversation-list" id="conversation-list"></nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <h1 class="header-title">
+                    <span class="cisco-accent">Cisco</span> CX Knowledge Base
+                </h1>
+            </header>
+
+            <div class="messages-container" id="messages-container">
+                <div class="messages-wrapper" id="messages"></div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <form class="input-form" id="chat-form">
+                        <textarea class="chat-input" id="chat-input" placeholder="Message CX Agent..." rows="1"></textarea>
+                        <button type="submit" class="send-button" id="send-button">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Robot avatar as base64 SVG
+        const ROBOT_AVATAR = `data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiNlMGYyZmUiLz4KICA8IS0tIEhlYWQgLS0+CiAgPHJlY3QgeD0iMTYiIHk9IjE4IiB3aWR0aD0iMzIiIGhlaWdodD0iMjgiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwMmM4ZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gQW50ZW5uYSAtLT4KICA8bGluZSB4MT0iMzIiIHkxPSIxMCIgeDI9IjMyIiB5Mj0iMTgiIHN0cm9rZT0iIzAyYzhmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI4IiByPSIzIiBmaWxsPSIjMDJjOGZmIi8+CiAgPCEtLSBFeWVzIC0tPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjgiIHI9IjQiIGZpbGw9IiMwMmM4ZmYiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjI4IiByPSI0IiBmaWxsPSIjMDJjOGZmIi8+CiAgPGNpcmNsZSBjeD0iMjUiIGN5PSIyNyIgcj0iMS41IiBmaWxsPSIjZmZmIi8+CiAgPGNpcmNsZSBjeD0iNDEiIGN5PSIyNyIgcj0iMS41IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cmVjdCB4PSIyNCIgeT0iMzYiIHdpZHRoPSIxNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzAyYzhmZiIvPgogIDwhLS0gRWFycyAtLT4KICA8cmVjdCB4PSIxMCIgeT0iMjQiIHdpZHRoPSI2IiBoZWlnaHQ9IjEyIiByeD0iMiIgZmlsbD0iIzAyYzhmZiIvPgogIDxyZWN0IHg9IjQ4IiB5PSIyNCIgd2lkdGg9IjYiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjMDJjOGZmIi8+Cjwvc3ZnPg==`;
+
+        // ============================================
+        // Utility Functions
+        // ============================================
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                const r = Math.random() * 16 | 0;
+                const v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function truncateTitle(text, maxLen = 40) {
+            if (!text) return 'New conversation';
+            const cleaned = text.trim().replace(/\n/g, ' ');
+            return cleaned.length > maxLen ? cleaned.slice(0, maxLen) + '...' : cleaned;
+        }
+
+        function getDateGroup(timestamp) {
+            const now = new Date();
+            const date = new Date(timestamp);
+            const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return 'Previous 7 Days';
+            if (diffDays < 30) return 'Previous 30 Days';
+            return 'Older';
+        }
+
+        function groupConversationsByDate(conversations) {
+            const groups = {};
+            const order = ['Today', 'Yesterday', 'Previous 7 Days', 'Previous 30 Days', 'Older'];
+            
+            conversations
+                .sort((a, b) => b.createdAt - a.createdAt)
+                .forEach(conv => {
+                    const group = getDateGroup(conv.createdAt);
+                    if (!groups[group]) groups[group] = [];
+                    groups[group].push(conv);
+                });
+            
+            return order.filter(g => groups[g]).map(g => ({ title: g, items: groups[g] }));
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderMarkdown(text) {
+            // First escape HTML
+            let html = escapeHtml(text);
+            
+            // Convert markdown links [text](url) to clickable links
+            html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" class="source-link">$1</a>');
+            
+            // Convert **bold** to <strong>
+            html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            
+            // Convert _italic_ or *italic* to <em>
+            html = html.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
+            html = html.replace(/_([^_]+)_/g, '<em>$1</em>');
+            
+            // Convert --- to horizontal rule
+            html = html.replace(/^---$/gm, '<hr class="source-divider">');
+            
+            return html;
+        }
+
+        // ============================================
+        // Application State
+        // ============================================
+        const state = {
+            conversations: [],
+            activeConversationId: null,
+            sidebarOpen: window.innerWidth > 768,
+            pendingRequests: {}, // Track pending requests per conversation
+            API_URL: '/api/chat'
+        };
+
+        // ============================================
+        // DOM Elements
+        // ============================================
+        const sidebar = document.getElementById('sidebar');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const newChatBtn = document.getElementById('new-chat-btn');
+        const conversationList = document.getElementById('conversation-list');
+        const messagesContainer = document.getElementById('messages-container');
+        const messagesWrapper = document.getElementById('messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+
+        // ============================================
+        // Conversation Management
+        // ============================================
+        function createNewConversation() {
+            const conversation = {
+                id: generateUUID(),
+                sessionId: generateUUID(), // Each conversation has its own backend session
+                title: 'New conversation',
+                messages: [],
+                createdAt: Date.now(),
+                isLoading: false
+            };
+            state.conversations.unshift(conversation);
+            state.activeConversationId = conversation.id;
+            renderSidebar();
+            renderMessages();
+            updateInputState();
+            chatInput.focus();
+            
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+        }
+
+        function deleteConversation(id, event) {
+            event.stopPropagation();
+            
+            const conversation = state.conversations.find(c => c.id === id);
+            if (conversation) {
+                // Cancel any pending request
+                if (state.pendingRequests[id]) {
+                    state.pendingRequests[id].abort();
+                    delete state.pendingRequests[id];
+                }
+            }
+            
+            const index = state.conversations.findIndex(c => c.id === id);
+            if (index === -1) return;
+            
+            state.conversations.splice(index, 1);
+            
+            if (state.activeConversationId === id) {
+                if (state.conversations.length > 0) {
+                    state.activeConversationId = state.conversations[0].id;
+                } else {
+                    createNewConversation();
+                    return;
+                }
+            }
+            
+            renderSidebar();
+            renderMessages();
+            updateInputState();
+        }
+
+        function switchConversation(id) {
+            if (state.activeConversationId === id) return;
+            
+            state.activeConversationId = id;
+            renderSidebar();
+            renderMessages();
+            updateInputState();
+            
+            if (window.innerWidth <= 768) {
+                closeSidebar();
+            }
+        }
+
+        function getActiveConversation() {
+            return state.conversations.find(c => c.id === state.activeConversationId);
+        }
+
+        function updateInputState() {
+            const conversation = getActiveConversation();
+            const isLoading = conversation ? conversation.isLoading : false;
+            chatInput.disabled = isLoading;
+            sendButton.disabled = isLoading;
+        }
+
+        // ============================================
+        // Sidebar Rendering
+        // ============================================
+        function renderSidebar() {
+            if (state.conversations.length === 0) {
+                conversationList.innerHTML = `
+                    <div style="padding: 16px; color: var(--text-secondary); font-size: 14px; text-align: center;">
+                        No conversations yet
+                    </div>
+                `;
+                return;
+            }
+
+            const groups = groupConversationsByDate(state.conversations);
+            
+            conversationList.innerHTML = groups.map(group => `
+                <div class="date-group">
+                    <div class="date-group-title">${group.title}</div>
+                    ${group.items.map(conv => `
+                        <div class="conversation-item ${conv.id === state.activeConversationId ? 'active' : ''}" 
+                             data-id="${conv.id}">
+                            <span class="conversation-item-title">${escapeHtml(conv.title)}${conv.isLoading ? ' ...' : ''}</span>
+                            <button class="conversation-item-delete" data-delete-id="${conv.id}" title="Delete conversation">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+
+            conversationList.querySelectorAll('.conversation-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('.conversation-item-delete')) {
+                        switchConversation(item.dataset.id);
+                    }
+                });
+            });
+
+            conversationList.querySelectorAll('.conversation-item-delete').forEach(btn => {
+                btn.addEventListener('click', (e) => deleteConversation(btn.dataset.deleteId, e));
+            });
+        }
+
+        // ============================================
+        // Messages Rendering
+        // ============================================
+        function renderMessages() {
+            const conversation = getActiveConversation();
+            
+            if (!conversation || conversation.messages.length === 0) {
+                messagesWrapper.innerHTML = `
+                    <div class="empty-state">
+                        <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                        <div class="empty-state-title">Cisco CX Knowledge Base</div>
+                        <div class="empty-state-subtitle">Ask questions about CX org, services, engineering, and more</div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = conversation.messages.map(msg => {
+                if (msg.role === 'agent') {
+                    return `
+                        <div class="message message-agent">
+                            <div class="agent-avatar">
+                                <img src="${ROBOT_AVATAR}" alt="Agent">
+                            </div>
+                            <div class="message-content">${renderMarkdown(msg.content)}</div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="message message-user">
+                            <div class="message-content">${escapeHtml(msg.content)}</div>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            // Show thinking indicator when conversation is loading (task not yet complete)
+            if (conversation.isLoading) {
+                html += `
+                    <div class="message message-agent" id="thinking-indicator">
+                        <div class="agent-avatar pulsing">
+                            <img src="${ROBOT_AVATAR}" alt="Agent">
+                        </div>
+                        <div class="thinking-container">
+                            <div class="thinking">
+                                <div class="thinking-dot"></div>
+                                <div class="thinking-dot"></div>
+                                <div class="thinking-dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            messagesWrapper.innerHTML = html;
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // ============================================
+        // Sidebar Toggle - FIXED
+        // ============================================
+        function openSidebar() {
+            state.sidebarOpen = true;
+            sidebar.classList.remove('collapsed');
+            if (window.innerWidth <= 768) {
+                sidebarBackdrop.classList.add('visible');
+            }
+        }
+
+        function closeSidebar() {
+            state.sidebarOpen = false;
+            sidebar.classList.add('collapsed');
+            sidebarBackdrop.classList.remove('visible');
+        }
+
+        function toggleSidebar() {
+            if (state.sidebarOpen) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        }
+
+        // ============================================
+        // Input Handling
+        // ============================================
+        function autoResizeTextarea() {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 200) + 'px';
+        }
+
+        // ============================================
+        // Send Message - Runs in background per conversation
+        // ============================================
+        async function sendMessage(text) {
+            if (!text.trim()) return;
+
+            const conversation = getActiveConversation();
+            if (!conversation || conversation.isLoading) return;
+
+            const conversationId = conversation.id;
+            const sessionId = conversation.sessionId;
+
+            // Mark conversation as loading
+            conversation.isLoading = true;
+
+            // Add user message
+            conversation.messages.push({
+                role: 'user',
+                content: text,
+                timestamp: Date.now()
+            });
+
+            // Update title if first message
+            if (conversation.messages.length === 1) {
+                conversation.title = truncateTitle(text);
+            }
+
+            // Clear input and render
+            chatInput.value = '';
+            autoResizeTextarea();
+            renderSidebar();
+            renderMessages();
+            updateInputState();
+
+            // Create AbortController for this request
+            const abortController = new AbortController();
+            state.pendingRequests[conversationId] = abortController;
+
+            try {
+                const response = await fetch(state.API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: text,
+                        session_id: sessionId
+                    }),
+                    signal: abortController.signal
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const contentType = response.headers.get('content-type') || '';
+                let currentAnswer = '';
+
+                if (contentType.includes('text/event-stream')) {
+                    const reader = response.body.getReader();
+                    const decoder = new TextDecoder();
+                    let buffer = '';
+                    let agentMessageAdded = false;
+
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+
+                        buffer += decoder.decode(value, { stream: true });
+                        const lines = buffer.split('\n');
+                        buffer = lines.pop() || '';
+
+                        for (const line of lines) {
+                            if (line.startsWith('data: ')) {
+                                const jsonStr = line.slice(6).trim();
+                                if (!jsonStr) continue;
+                                
+                                try {
+                                    const data = JSON.parse(jsonStr);
+                                    
+                                    // Check if task is complete
+                                    if (data.done || data.is_task_complete) {
+                                        conversation.isLoading = false;
+                                        if (state.activeConversationId === conversationId) {
+                                            renderSidebar();
+                                            renderMessages();
+                                            updateInputState();
+                                        } else {
+                                            renderSidebar();
+                                        }
+                                        continue;
+                                    }
+                                    
+                                    if (data.content) {
+                                        // Add agent message on first content chunk
+                                        if (!agentMessageAdded) {
+                                            conversation.messages.push({
+                                                role: 'agent',
+                                                content: '',
+                                                timestamp: Date.now()
+                                            });
+                                            agentMessageAdded = true;
+                                            // Stop showing thinking dots when first chunk arrives
+                                            conversation.isLoading = false;
+                                        }
+                                        
+                                        currentAnswer += data.content;
+                                        // Update the last message
+                                        const lastMsg = conversation.messages[conversation.messages.length - 1];
+                                        if (lastMsg && lastMsg.role === 'agent') {
+                                            lastMsg.content = currentAnswer;
+                                        }
+                                        // Only re-render if this is the active conversation
+                                        if (state.activeConversationId === conversationId) {
+                                            renderMessages();
+                                        }
+                                    }
+                                } catch (e) {
+                                    // Skip parse errors
+                                }
+                            }
+                        }
+                    }
+
+                    if (!currentAnswer) {
+                        if (!agentMessageAdded) {
+                            conversation.messages.push({
+                                role: 'agent',
+                                content: 'No response received from agent.',
+                                timestamp: Date.now()
+                            });
+                        } else {
+                            const lastMsg = conversation.messages[conversation.messages.length - 1];
+                            if (lastMsg && lastMsg.role === 'agent') {
+                                lastMsg.content = 'No response received from agent.';
+                            }
+                        }
+                    }
+                    
+                    // Ensure isLoading is false when stream ends
+                    conversation.isLoading = false;
+                } else {
+                    // Handle regular JSON response
+                    const data = await response.json();
+                    const answer = data.response || data.content || 'No response received.';
+                    
+                    conversation.messages.push({
+                        role: 'agent',
+                        content: answer,
+                        timestamp: Date.now()
+                    });
+                    conversation.isLoading = false;
+                }
+
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    console.log('Request aborted for conversation:', conversationId);
+                } else {
+                    console.error('Error:', err);
+                    conversation.messages.push({
+                        role: 'agent',
+                        content: `Error: ${err.message}`,
+                        timestamp: Date.now()
+                    });
+                }
+                conversation.isLoading = false;
+            } finally {
+                delete state.pendingRequests[conversationId];
+                
+                // Re-render if this is still the active conversation
+                if (state.activeConversationId === conversationId) {
+                    renderSidebar();
+                    renderMessages();
+                    updateInputState();
+                } else {
+                    // Just update sidebar to remove loading indicator
+                    renderSidebar();
+                }
+            }
+        }
+
+        // ============================================
+        // Event Listeners
+        // ============================================
+        sidebarToggle.addEventListener('click', toggleSidebar);
+        sidebarBackdrop.addEventListener('click', closeSidebar);
+        newChatBtn.addEventListener('click', createNewConversation);
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendMessage(chatInput.value);
+        });
+
+        chatInput.addEventListener('input', autoResizeTextarea);
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(chatInput.value);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebarBackdrop.classList.remove('visible');
+            }
+        });
+
+        // ============================================
+        // Initialize
+        // ============================================
+        function init() {
+            // Clear localStorage on every page load
+            localStorage.removeItem('cx_conversations');
+            state.conversations = [];
+            
+            // Set initial sidebar state
+            if (state.sidebarOpen) {
+                sidebar.classList.remove('collapsed');
+            } else {
+                sidebar.classList.add('collapsed');
+            }
+            
+            createNewConversation();
+            chatInput.focus();
+        }
+
+        init();
+    </script>
+</body>
+</html>

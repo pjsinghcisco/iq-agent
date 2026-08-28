@@ -1,0 +1,110 @@
+[project]
+# Enable telemetry (set to false to disable)
+enable_telemetry = false
+
+# Session timeout in seconds
+user_env = []
+
+# Session timeout
+session_timeout = 3600
+
+# Cache duration
+cache = false
+
+[features]
+# Enable prompt playground
+prompt_playground = false
+
+# Enable multi modal input
+multi_modal = true
+
+# Enable latex support
+latex = false
+
+# Edit last message
+edit_message = false
+
+# Enable speech to text
+speech_to_text = false
+
+# Spontaneous file upload
+unsafe_allow_html = false
+
+# Enable history in sidebar - IMPORTANT for conversation list
+[features.sidebar]
+enabled = true
+
+[UI]
+# Name of the application
+name = "Cisco CX Knowledge Base"
+
+# Show readme as default content
+show_readme_as_default = false
+
+# Description
+description = "Your intelligent assistant for Cisco CX technical knowledge"
+
+# Large size content/chat (makes the content bigger, like determine font-size)
+default_collapse_content = true
+
+# Hide Chainlit branding
+hide_cot = false
+
+# Custom favicon
+# favicon = "/public/favicon.ico"
+
+# Custom CSS file
+custom_css = "/public/custom.css"
+
+# Custom font
+# custom_font = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+
+# Custom js
+# custom_js = "/public/custom.js"
+
+# Theme configuration
+[UI.theme]
+# Default theme: "light" or "dark"
+default = "light"
+
+# Layout density: "default" or "compact"
+layout = "default"
+
+# Font family
+font_family = "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+
+# Light theme colors (Cisco branded)
+[UI.theme.light]
+# Background colors
+background = "#FFFFFF"
+paper = "#F5F7FA"
+
+# Primary colors - Cisco Blue
+primary = "#02C8FF"
+secondary = "#0A60FF"
+
+# Text colors
+text_primary = "#07182D"
+text_secondary = "#4A5568"
+
+# Input colors
+input_background = "#FFFFFF"
+input_send_button_background = "#02C8FF"
+
+# Dark theme colors (Cisco branded - 80% Midnight Blue)
+[UI.theme.dark]
+# Background colors
+background = "#07182D"
+paper = "#0D2440"
+
+# Primary colors
+primary = "#02C8FF"
+secondary = "#0A60FF"
+
+# Text colors
+text_primary = "#FFFFFF"
+text_secondary = "#A0AEC0"
+
+# Input colors
+input_background = "#0D2440"
+input_send_button_background = "#02C8FF"

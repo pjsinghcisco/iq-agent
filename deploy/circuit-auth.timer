@@ -1,0 +1,16 @@
+[Unit]
+Description=Run Circuit Auth Daemon every 30 minutes
+Requires=circuit-auth.service
+
+[Timer]
+# Run 30 minutes after boot
+OnBootSec=30min
+# Then every 30 minutes
+OnUnitActiveSec=30min
+# Add randomized delay to avoid thundering herd
+RandomizedDelaySec=60
+# Persist timer across reboots
+Persistent=true
+
+[Install]
+WantedBy=timers.target

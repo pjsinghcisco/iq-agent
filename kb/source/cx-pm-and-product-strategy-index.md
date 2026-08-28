@@ -1,0 +1,11 @@
+cx-pm-and-product-strategy — Decomposition Index (v0.8)
+
+Domain description: This domain covers the Customer Experience Product Management (CXPM) function at Cisco — the offer-definition, portfolio-governance, and commercial-design layer inside CX. CXPM defines support and professional services offers, sets roadmap priorities, governs commercial vehicles and buying programs, and owns the requirements that CX Engineering must build and CX Delivery must execute. The domain spans the interim operating model under Bhaskar Jayakrishnan, the full FY26 portfolio simplification agenda including PS and Support renames, all key offer families (Cisco Support, SaC, CAIT, SVS, AFM), and the CXPM→CXE→Delivery handshake that converts strategy into customer outcomes.
+
+Sub-file	Sections contained	Line count
+cxpm-overview.md	Exec Summary; CX Product Management Role and Scope; Bhaskar Interim CXPM Operating Model	213
+cxpm-offer-framework.md	The Offer Framework: Support Services vs. Professional Services (vehicle vs. offer distinction, PS rebrand Dec 14 2025, Support rename Apr 27 2026, full rename map, BCS/LCS/AS-T lineage, offer-to-vehicle mapping table)	196
+cxpm-roadmap.md	Offer Definition, Roadmaps, and Prioritization (roadmap reading rules, release taxonomy, FY26 portfolio timeline, Support and PS roadmap milestones, Q3/Q4 concept commits, buying programs, partner offer roadmap)	264
+cxpm-offer-families.md	Key Offer Families and What They Deliver (Cisco Support, Cisco PS Subscription, Cisco PS Transactional, SaC, CAIT, SVS, AFM)	548
+cxpm-handshake.md	CXPM to CXE to Delivery Handshake (four worked examples: Support, SaC, CAIT, SVS; canonical SVS/CAIT comparison; cross-example summary; executive implication)	217
+cxpm-iq-and-portfolio.md	How This Connects to Cisco IQ and the Portfolio (Cisco IQ as connective tissue, delivery connection, portfolio implications, recurring revenue, partners, commercial vehicles, delivery economics, offer acceleration, historical naming, cross-file navigation, open gaps, executive summary)	168
